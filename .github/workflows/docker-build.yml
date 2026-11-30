@@ -102,7 +102,8 @@ jobs:
           tags: |
             type=ref,event=branch
             type=ref,event=pr
-            type=sha,prefix={{branch}}-
+            type=sha,prefix={{branch}}-,enable=${{ github.event_name != 'pull_request' }}
+            type=sha,prefix=pr-,enable=${{ github.event_name == 'pull_request' }}
             type=raw,value=${{ matrix.service }}-latest,enable={{is_default_branch}}
 
       - name: Create .npmrc for GitHub Packages
