@@ -138,6 +138,12 @@ import { SmileVsAsikRepository } from "./modules/smile-vs-asik/smile-vs-asik.rep
 import { SmileVsAsikExcel } from "./modules/smile-vs-asik/smile-vs-asik.excel.js"
 import { SmileVsAsikModule } from "./modules/smile-vs-asik/smile-vs-asik.module.js"
 import { SmileVsAsikController } from "./modules/smile-vs-asik/smile-vs-asik.controller.js"
+// Commitment Monitoring (Dashboard Komitmen Tahunan vs Realisasi)
+import { CommitmentMonitoringController } from "./modules/monitoring/commitment/commitment.controller.js"
+import { CommitmentMonitoringExcel } from "./modules/monitoring/commitment/commitment.excel.js"
+import { CommitmentMonitoringModule } from "./modules/monitoring/commitment/commitment.module.js"
+import { CommitmentQuery } from "./modules/monitoring/commitment/commitment.query.js"
+import { CommitmentRepository } from "./modules/monitoring/commitment/commitment.repository.js"
 import { LplpoController } from "./modules/lplpo/lplpo.controller.js"
 import { LplpoModule } from "./modules/lplpo/lplpo.module.js"
 import { LplpoRepository } from "./modules/lplpo/lplpo.repository.js"
@@ -657,6 +663,19 @@ const smileVsAsikController = new SmileVsAsikController(
   roleMiddleware
 )
 
+// Commitment Monitoring (Dashboard Komitmen Tahunan vs Realisasi)
+const commitmentQuery = new CommitmentQuery()
+const commitmentRepo = new CommitmentRepository(commitmentQuery)
+const commitmentExcel = new CommitmentMonitoringExcel()
+const commitmentMonitoringModule = new CommitmentMonitoringModule(
+  commitmentRepo,
+  commitmentExcel
+)
+const commitmentMonitoringController = new CommitmentMonitoringController(
+  commitmentMonitoringModule,
+  roleMiddleware
+)
+
 /* Main App */
 const warehouseApp = new Hono()
 warehouseApp.use(cors())
@@ -809,6 +828,20 @@ const smileVsAsikRoutes = new Hono()
 smileVsAsikRoutes.use("*", routeTracer.traceRoute("smile-vs-asik"))
 smileVsAsikRoutes.route("/", smileVsAsikController.getRoutes())
 warehouseApp.route("/asik", smileVsAsikRoutes)
+
+const commitmentMonitoringRoutes = new Hono()
+commitmentMonitoringRoutes.use(
+  "*",
+  routeTracer.traceRoute("dashboard-commitment-monitoring")
+)
+commitmentMonitoringRoutes.route(
+  "/",
+  commitmentMonitoringController.getRoutes()
+)
+warehouseApp.route(
+  "/dashboard-commitment-monitoring",
+  commitmentMonitoringRoutes
+)
 
 // Feature flags webhook routes (public - bypasses auth for external webhooks)
 const featureFlagsWebhookRoutes = new Hono()
