@@ -326,20 +326,15 @@ export class StockOpnameQuery {
       locationSelect = "dso.province_id AS location_id"
     }
 
-    let materialSelect = ""
-    if (
+    // The query always groups by material_id, so it must always be selected.
+    // Without a material filter (or with the variant level) use the variant id;
+    // an empty select used to produce "location_id, , sum(...)" (syntax error).
+    const materialSelect =
       material_ids &&
       material_level_id &&
       material_level_id === KFA_LEVEL_CODE.TEMPLATE
-    ) {
-      materialSelect = "dso.stock_opname_parent_material_id AS material_id"
-    } else if (
-      material_ids &&
-      material_level_id &&
-      material_level_id === KFA_LEVEL_CODE.VARIANT
-    ) {
-      materialSelect = "dso.stock_opname_material_id AS material_id"
-    }
+        ? "dso.stock_opname_parent_material_id AS material_id"
+        : "dso.stock_opname_material_id AS material_id"
 
     return `
       SELECT
