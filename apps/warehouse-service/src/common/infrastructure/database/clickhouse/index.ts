@@ -87,8 +87,46 @@ export async function healthCheck(): Promise<boolean> {
 
 const clickhouseTracer = trace.getTracer("clickhouse-tracer")
 
-// Use ClickHouse v1 client: collect all rows from the stream and parse as JSON
+// Optional cap on concurrent ClickHouse queries from this process.
+// Some environments (e.g. SMILE Health on ClickHouse 25.8 with Bun) see parallel
+// queries from one request (Promise.all) fail with "socket hang up" while reading
+// the response, although each query succeeds on its own. CLICKHOUSE_QUERY_CONCURRENCY=1
+// serialises them; unset or 0 keeps the previous unlimited behaviour.
+const queryConcurrency = Number(process.env.CLICKHOUSE_QUERY_CONCURRENCY ?? 0)
+let activeQueries = 0
+const waitingQueries: Array<() => void> = []
+
+async function acquireQuerySlot(): Promise<void> {
+  if (!queryConcurrency || queryConcurrency < 1) return
+  if (activeQueries < queryConcurrency) {
+    activeQueries++
+    return
+  }
+  // The slot is handed over directly by releaseQuerySlot (activeQueries unchanged).
+  await new Promise<void>((resolve) => waitingQueries.push(resolve))
+}
+
+function releaseQuerySlot(): void {
+  if (!queryConcurrency || queryConcurrency < 1) return
+  const next = waitingQueries.shift()
+  if (next) next()
+  else activeQueries--
+}
+
 export async function execQuery<T>(
+  sql: string,
+  query_params?: Record<string, unknown> | undefined
+) {
+  await acquireQuerySlot()
+  try {
+    return await execQueryUnlimited<T>(sql, query_params)
+  } finally {
+    releaseQuerySlot()
+  }
+}
+
+// Use ClickHouse v1 client: collect all rows from the stream and parse as JSON
+async function execQueryUnlimited<T>(
   sql: string,
   query_params?: Record<string, unknown> | undefined
 ) {
