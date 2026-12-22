@@ -31,6 +31,10 @@ export class ExcelJSProcessor implements IExcelProcessor {
     await this.workbook.xlsx.load(buffer);
   }
 
+  public hasSheet(sheetName: string): boolean {
+    return !!this.workbook.getWorksheet(sheetName);
+  }
+
   public async loadFromFile(path: string): Promise<void> {
     await this.workbook.xlsx.readFile(path);
   }

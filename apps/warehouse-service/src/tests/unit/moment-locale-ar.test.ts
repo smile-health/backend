@@ -1,25 +1,49 @@
-import { describe, expect, it, afterEach } from "vitest"
+import { describe, expect, it } from "vitest"
 import moment from "moment"
-import { resolveMomentLocale } from "@/config/moment-locale.js"
+import { displayMoment, runWithDisplayLocale } from "@/config/moment-locale.js"
 
-describe("moment locale ar", () => {
-  afterEach(() => {
-    moment.locale("en")
+describe("moment locale", () => {
+  it.each([
+    ["en", "01 May 2026"],
+    ["id", "01 Mei 2026"],
+    ["ar", "01 مايو 2026"],
+    ["ru", "01 мая 2026"],
+  ])("%s: nama bulan ikut bahasa, digit tetap Latin", (language, label) => {
+    runWithDisplayLocale(language, () => {
+      expect(displayMoment("2026-05-01").format("DD MMMM YYYY")).toBe(label)
+      expect(displayMoment("2026-05-01").format("YYYY-MM-DD HH:mm:ss")).toBe(
+        "2026-05-01 00:00:00"
+      )
+    })
   })
 
-  it("format tanggal untuk query ClickHouse tetap digit Latin", () => {
-    moment.locale(resolveMomentLocale("ar"))
-    expect(moment("2026-01-01").format("YYYY-MM-DD HH:mm:ss")).toBe("2026-01-01 00:00:00")
+  it("moment() untuk query tidak terpengaruh bahasa permintaan", () => {
+    for (const language of ["en", "id", "ar", "ru"]) {
+      runWithDisplayLocale(language, () => {
+        expect(moment.locale()).toBe("en")
+        expect(moment("2026-01-01").format("YYYY-MM-DD HH:mm:ss")).toBe(
+          "2026-01-01 00:00:00"
+        )
+        expect(moment("2026-01-04").week()).toBe(2)
+      })
+    }
   })
 
-  it("nama bulan tetap bahasa Arab", () => {
-    moment.locale("ar")
-    expect(moment("2026-01-15").format("MMMM")).not.toBe("January")
-  })
+  it("bahasa tidak bocor antar permintaan yang berjalan bersamaan", async () => {
+    const request = (language: string, wait: number) =>
+      runWithDisplayLocale(language, async () => {
+        await new Promise((resolve) => setTimeout(resolve, wait))
+        return displayMoment("2026-05-01").format("MMMM")
+      })
 
-  it("memetakan header Accept-Language", () => {
-    expect(resolveMomentLocale("ar-SA,ar;q=0.9")).toBe("ar")
-    expect(resolveMomentLocale("id")).toBe("id")
-    expect(resolveMomentLocale(undefined)).toBe("en")
+    expect(
+      await Promise.all([
+        request("ru", 20),
+        request("ar", 10),
+        request("id", 5),
+        request("en", 0),
+      ])
+    ).toEqual(["май", "مايو", "Mei", "May"])
+    expect(displayMoment("2026-05-01").format("MMMM")).toBe("May")
   })
 })

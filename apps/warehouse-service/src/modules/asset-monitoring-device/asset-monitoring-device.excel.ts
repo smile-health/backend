@@ -1,3 +1,4 @@
+import { serverText } from "@/common/i18n/server-texts.js"
 import { Context } from "hono"
 import XlsxPopulate from "xlsx-populate"
 import moment from "moment"
@@ -32,7 +33,7 @@ export class AssetMonitoringDeviceExcel {
     ): Promise<Buffer> {
         const workbook = await XlsxPopulate.fromBlankAsync()
         const sheet = workbook.sheet(0)
-        sheet.name("Temperature Status")
+        sheet.name(serverText(c, "dashboard.temp_status.sheet"))
 
         // Setup Headers
         const startRow = 1
@@ -40,21 +41,21 @@ export class AssetMonitoringDeviceExcel {
         const BOLD = { bold: true }
 
         const headers = [
-            c.var.t("common.province", "Provinsi"),
-            c.var.t("common.regency", "Kabupaten/Kota"),
-            c.var.t("common.entity_id", "ID"),
-            c.var.t("common.entity", "Nama Asset"),
-            c.var.t("common.entity_tag", "Tag"),
-            c.var.t("dashboard.temp_status.header.less_than_temp", "Kurang dari suhu"),
-            c.var.t("dashboard.temp_status.header.between_temp_low", "Antara suhu"),
-            c.var.t("dashboard.temp_status.header.normal_temp", "Normal suhu"),
-            c.var.t("dashboard.temp_status.header.more_than_temp", "Lebih dari suhu"),
-            c.var.t("dashboard.temp_status.header.offline", "Offline"),
-            c.var.t("dashboard.temp_status.header.duration_less_than_temp", "Durasi kurang dari suhu"),
-            c.var.t("dashboard.temp_status.header.duration_between_temp_low", "Durasi antara suhu"),
-            c.var.t("dashboard.temp_status.header.duration_normal_temp", "Durasi normal suhu"),
-            c.var.t("dashboard.temp_status.header.duration_more_than_temp", "Durasi lebih dari suhu"),
-            c.var.t("dashboard.temp_status.header.duration_offline", "Durasi offline"),
+            serverText(c, "common.province"),
+            serverText(c, "common.regency"),
+            serverText(c, "common.entity_id"),
+            serverText(c, "common.entity"),
+            serverText(c, "common.entity_tag"),
+            serverText(c, "dashboard.temp_status.header.less_than_temp"),
+            serverText(c, "dashboard.temp_status.header.between_temp_low"),
+            serverText(c, "dashboard.temp_status.header.normal_temp"),
+            serverText(c, "dashboard.temp_status.header.more_than_temp"),
+            serverText(c, "dashboard.temp_status.header.offline"),
+            serverText(c, "dashboard.temp_status.header.duration_less_than_temp"),
+            serverText(c, "dashboard.temp_status.header.duration_between_temp_low"),
+            serverText(c, "dashboard.temp_status.header.duration_normal_temp"),
+            serverText(c, "dashboard.temp_status.header.duration_more_than_temp"),
+            serverText(c, "dashboard.temp_status.header.duration_offline"),
         ]
 
         headers.forEach((header, index) => {

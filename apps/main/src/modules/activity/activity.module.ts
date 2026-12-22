@@ -300,7 +300,7 @@ export class ActivityModule {
   }
 
   #getTranslation(language: string, en: string, id: string): string {
-    const translation: string = language.toLowerCase() === "en" ? en : id
+    const translation: string = language.toLowerCase() !== "id" ? en : id
     return translation
   }
 }

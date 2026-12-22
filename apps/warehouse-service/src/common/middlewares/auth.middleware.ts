@@ -55,7 +55,6 @@ export class AuthKeycloakMiddleware {
       c.set("programId", Number(programId))
       c.set("deviceId", DEVICE_TYPE[c.req.header("Device-Type") ?? "web"])
       c.set("roleId", data.role_id)
-      c.set("language", c.req.header("Accept-Language") ?? "en")
       c.set("user", data)
     } catch (error: unknown) {
       if (error instanceof HTTPError) {

@@ -259,7 +259,7 @@ export function formatPeriodName(
   language = "en"
 ): string | null {
   if (!month || !year) return null;
-  const formatter = new Intl.DateTimeFormat(language, {
+  const formatter = new Intl.DateTimeFormat(`${language}-u-nu-latn`, {
     month: "long",
     year: "numeric",
   });

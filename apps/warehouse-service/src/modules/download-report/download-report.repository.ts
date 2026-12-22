@@ -1,5 +1,6 @@
 import { Context } from "hono"
 import { group } from "@smile-health/lib/utils.js"
+import { preGeneratedReportLanguage } from "./download-report.language.js"
 import { DownloadReportQuery } from "./download-report.query.js"
 import { execQuery } from "@/common/infrastructure/database/index.js"
 import { ExportLogs } from "./download-report.schema.js"
@@ -52,7 +53,7 @@ export class DownloadReportRepository {
 
   async getExportLogs(c: Context) {
     const programId = c.var.programId
-    const language = c.var.language
+    const language = preGeneratedReportLanguage(c.var.language)
 
     const db = c.var.trx
 
@@ -173,7 +174,7 @@ export class DownloadReportRepository {
     year?: number
   ) {
     const programId = programID ?? c.var.programId
-    const language = lang ?? c.var.language
+    const language = preGeneratedReportLanguage(lang ?? c.var.language)
 
     let query = c.var.trx
       .selectFrom("export_logs")

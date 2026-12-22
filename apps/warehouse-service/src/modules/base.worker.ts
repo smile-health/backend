@@ -1,9 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { DB } from "@/common/infrastructure/database/types/db.js"
 import env from "@/config/env.js"
+import { runWithDisplayLocale } from "@/config/moment-locale.js"
 import { BadRequestError } from "@smile-health/lib/error.js"
 import { MultiSheetZipExporter } from "@smile-health/lib/excel/multi-sheet-zip.js"
 import i18n from "@smile-health/lib/i18n.js"
+import { resolveLanguage } from "@smile-health/lib/language.js"
 import { logger } from "@smile-health/lib/logger.js"
 import { createMinioClientFromEnv } from "@smile-health/lib/minio.js"
 import { Consumer } from "@smile-health/lib/rabbitmq/consumer.js"
@@ -45,7 +47,10 @@ export class BaseWorker {
         throw new Error("Failed to create MinIO client")
       }
 
-      const exporter = await exporterFunc()
+      const exporter = await runWithDisplayLocale(
+        resolveLanguage(options.language),
+        exporterFunc
+      )
       const endpointUrl = `${env.MINIO_ENDPOINT}:${env.MINIO_PORT}`
       const fileUrl = await exporter.exportToMinio(
         minioClient,

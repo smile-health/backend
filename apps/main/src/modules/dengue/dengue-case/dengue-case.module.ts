@@ -160,7 +160,7 @@ export class DengueCaseModule {
   async template(c: Context) {
     const language = c.var.language
     const template = new DengueCaseTemplate()
-    const title = language === "en" ? "Template Case Report Dengue" : "Template Laporan Kasus Dengue"
+    const title = language !== "id" ? "Template Case Report Dengue" : "Template Laporan Kasus Dengue"
     const filename = `case_report_${language.toLowerCase()}.xlsx`
 
     template.setTitle(title)

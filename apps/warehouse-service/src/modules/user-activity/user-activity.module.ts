@@ -1,3 +1,4 @@
+import { displayMoment } from "@/config/moment-locale.js"
 import { PaginatedResponse } from "@smile-health/lib/types/paginate.js"
 import { Context } from "hono"
 import moment from "moment"
@@ -129,7 +130,7 @@ export class UserActivityModule extends BaseModule {
     }
 
     return {
-      month: moment(queryParams.from).format("MMM YYYY").toString(),
+      month: displayMoment(queryParams.from).format("MMM YYYY").toString(),
       interval_period: intervalPeriod,
       ...new PaginatedResponse(
         { page: queryParams.page, paginate: queryParams.paginate },
@@ -198,7 +199,7 @@ export class UserActivityModule extends BaseModule {
     queryParams: UserActivityQueryParams
   ) {
     return {
-      month: moment(queryParams.from).format("MMM YYYY").toString(),
+      month: displayMoment(queryParams.from).format("MMM YYYY").toString(),
       activity_id: queryParams.activity_ids
         ? activityAll
             .map((el) => el.activity_id)

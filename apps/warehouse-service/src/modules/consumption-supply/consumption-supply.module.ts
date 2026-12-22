@@ -59,7 +59,7 @@ export class ConsumptionSupplyModule {
 
     // Generate serieses & categories based on period
     const serieses = generateConsumptionSupplySeries(c, queryParams)
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Process data into chart format
     const dataset = processReviewData(
@@ -113,7 +113,7 @@ export class ConsumptionSupplyModule {
 
     // Generate serieses & categories for material format
     const serieses = generateConsumptionSupplySeries(c, queryParams)
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Process data by material
     const dataset = processConsumptionSupplyData(
@@ -188,7 +188,7 @@ export class ConsumptionSupplyModule {
 
     // Generate serieses & categories for entity format
     const serieses = generateConsumptionSupplySeries(c, queryParams)
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Process data by entity
     const dataset = processConsumptionSupplyData(
@@ -268,7 +268,7 @@ export class ConsumptionSupplyModule {
 
     // Generate serieses & categories for location format
     const serieses = generateConsumptionSupplySeries(c, queryParams)
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Process data by location
     const dataset = processConsumptionSupplyData(

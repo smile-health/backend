@@ -1,6 +1,5 @@
 import { Column } from "@smile-health/lib/excel/types.js"
 import WarehouseTemplate from "@smile-health/lib/excel/warehouse-template.js"
-import i18n from "@smile-health/lib/i18n.js"
 import { Context } from "hono"
 import { translateCommitment } from "./commitment.i18n.js"
 import { MaterialExcelRow } from "./commitment.schema.js"
@@ -26,9 +25,6 @@ export class CommitmentMonitoringExcel {
       total_unused_reguler_dose: number
     }>
   ) {
-    // Force i18n to switch to the correct language before generating translations
-    await i18n.changeLanguage(c.var.language)
-
     const template = new WarehouseTemplate()
     template.setLanguage(c.var.language)
     template.setTimezone(c.req.header("Timezone"))

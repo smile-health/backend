@@ -18,8 +18,8 @@ import {
 } from "@smile-health/lib/tracing.js"
 import { Hono } from "hono"
 import env from "./config/env.js"
-import moment from "moment"
-import { resolveMomentLocale } from "./config/moment-locale.js"
+import { runWithDisplayLocale } from "./config/moment-locale.js"
+import { resolveLanguage } from "@smile-health/lib/language.js"
 import { quickSetupService } from "@smile-health/lib/tracing-config"
 import { requestBodyLimit } from "@smile-health/lib/middlewares/body-limit.middleware.js"
 
@@ -40,10 +40,8 @@ app.use("*", requestBodyLimit())
 
 // Locale middleware with tracing
 app.use("*", middlewareTracer.traceMiddleware("locale"), async (c, next) => {
-  const locale = resolveMomentLocale(c.req.header("Accept-Language"))
-  moment.locale(locale) // sets the global locale for this request
-
-  await next()
+  const locale = resolveLanguage(c.req.header("Accept-Language"))
+  await runWithDisplayLocale(locale, next)
 })
 
 const tracer = trace.getTracer("warehouse-server")

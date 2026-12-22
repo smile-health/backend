@@ -49,7 +49,7 @@ export class OrderResponseModule {
 
     // Generate serieses & categories based on period
     const serieses = generateOrderResponseSeries(c)
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Process data into chart format
     const dataset = processReviewData(
@@ -99,7 +99,7 @@ export class OrderResponseModule {
 
     // Generate serieses, categories, and process material data
     const serieses = generateOrderResponseSeries(c)
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Process material data
     const processedData = processOrderResponseData(
@@ -167,7 +167,7 @@ export class OrderResponseModule {
 
     // Generate serieses, categories, and process entity data
     const serieses = generateOrderResponseSeries(c)
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Process entity data
     const processedData = processOrderResponseData(
@@ -239,7 +239,7 @@ export class OrderResponseModule {
 
     // Generate serieses & categories and process review data
     const serieses = generateOrderResponseSeries(c)
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Process location data
     const processedData = processOrderResponseData(

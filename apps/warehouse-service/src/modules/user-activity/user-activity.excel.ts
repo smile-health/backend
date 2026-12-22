@@ -1,3 +1,4 @@
+import { displayMoment } from "@/config/moment-locale.js"
 import { WorkbookNotFound } from "@smile-health/lib/error-excel.js"
 import { XLSXPopulateProcessor } from "@smile-health/lib/excel/processor.xlsxpopulate.js"
 import { Context } from "hono"
@@ -42,7 +43,7 @@ export class UserActivityTemplateExcel extends XLSXPopulateProcessor {
     sheet.cell("A2").value(c.var.t("common.year"))
     sheet.cell("B2").value(moment(queryParams.from).format("YYYY"))
     sheet.cell("A3").value(c.var.t("common.month"))
-    sheet.cell("B3").value(moment(queryParams.from).format("MMMM"))
+    sheet.cell("B3").value(displayMoment(queryParams.from).format("MMMM"))
     sheet.cell("A4").value(c.var.t("common.entityorfaskes"))
     sheet.cell("B4").value("")
     sheet.cell("A5").value(c.var.t("common.activity"))
@@ -97,7 +98,7 @@ export class UserActivityTemplateExcel extends XLSXPopulateProcessor {
     sheet
       .cell(headerRow, dateStartCol)
       .value(
-        moment(queryParams.from).format("MMMM") +
+        displayMoment(queryParams.from).format("MMMM") +
           " " +
           moment(queryParams.from).format("YYYY")
       )
@@ -237,7 +238,7 @@ export class UserActivityTemplateExcel extends XLSXPopulateProcessor {
       regencyPart +
       formatDate +
       "_" +
-      c.req.header("Accept-Language")
+      c.var.language
 
     return {
       filename,

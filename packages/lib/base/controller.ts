@@ -1,6 +1,7 @@
 import { Context } from "hono";
 import { validator } from "hono/validator";
 import { ZodType } from "zod";
+import { setAttachmentHeaders } from "../attachment";
 import { ValidationError } from "../error";
 import { BadRequestError } from "../error.js";
 import BaseTemplate from "../excel/";
@@ -50,12 +51,7 @@ export class BaseController {
     const filename = file.filename;
     const buffer = file.buffer;
 
-    c.res.headers.set(
-      "Content-Disposition",
-      `attachment; filename="${filename}.xlsx"`
-    );
-    c.res.headers.set("Access-Control-Expose-Headers", "Filename");
-    c.res.headers.set("Filename", `${filename}.xlsx`);
+    setAttachmentHeaders(c.res.headers, `${filename}.xlsx`);
     c.res.headers.set(
       "Content-Type",
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"

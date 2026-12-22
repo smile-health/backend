@@ -1,3 +1,4 @@
+import { localizeMoment, runWithDisplayLocale } from "@/config/moment-locale.js"
 import { Consumer } from "@smile-health/lib/rabbitmq/consumer.js"
 import { TOPIC } from "@smile-health/lib/rabbitmq/topic.js"
 import { BaseWorker } from "../base.worker.js"
@@ -13,6 +14,7 @@ import moment from "moment"
 import { z } from "zod"
 import { createMinioClientFromEnv } from "@smile-health/lib/minio.js"
 import i18n from "@smile-health/lib/i18n.js"
+import { resolveLanguage } from "@smile-health/lib/language.js"
 import { logger } from "@smile-health/lib/logger.js"
 
 type LplpoQueryParams = z.infer<typeof LplpoQueryParamsExportSchema>
@@ -82,11 +84,9 @@ export class LplpoWorker extends BaseWorker {
       }
 
       // Generate Excel file
-      const { buffer, filename } = await this.prepareSingleExcelFile(
-        c,
-        language,
-        timezone,
-        queryParams
+      const { buffer, filename } = await runWithDisplayLocale(
+        resolveLanguage(options.language),
+        () => this.prepareSingleExcelFile(c, language, timezone, queryParams)
       )
 
       // Upload to MinIO
@@ -420,13 +420,13 @@ export class LplpoWorker extends BaseWorker {
     const propinsi = firstItem.province_name || "-"
     const kegiatan = queryParams?.activity_id
       ? firstItem.transactions_activity_name
-      : "Semua"
+      : c.var.t("common.all")
 
     let bulan = "Agustus"
     let tahun = "2025"
     if (queryParams.start_date) {
       const date = moment(queryParams.start_date)
-      bulan = date.format("MMMM")
+      bulan = localizeMoment(date).format("MMMM")
       tahun = date.format("YYYY")
     }
 
@@ -814,7 +814,7 @@ export class LplpoWorker extends BaseWorker {
     let tahun = "2025"
     if (queryParams.start_date) {
       const date = moment(queryParams.start_date)
-      bulan = date.format("MMMM")
+      bulan = localizeMoment(date).format("MMMM")
       tahun = date.format("YYYY")
     }
     console.log(

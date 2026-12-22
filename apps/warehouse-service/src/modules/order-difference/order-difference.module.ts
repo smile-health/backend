@@ -61,7 +61,7 @@ export class OrderDifferenceModule {
       c,
       queryParams.information_type
     )
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Process data into chart format
     const dataset = processReviewData(
@@ -117,7 +117,7 @@ export class OrderDifferenceModule {
       c,
       queryParams.information_type
     )
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Process data by material
     const dataset = processOrderDifferenceData(
@@ -194,7 +194,7 @@ export class OrderDifferenceModule {
       c,
       queryParams.information_type
     )
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Process data by entity
     const dataset = processOrderDifferenceData(
@@ -269,7 +269,7 @@ export class OrderDifferenceModule {
       c,
       queryParams.information_type
     )
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Process data by location
     const dataset = processOrderDifferenceData(

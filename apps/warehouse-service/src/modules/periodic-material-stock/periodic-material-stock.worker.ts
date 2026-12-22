@@ -1,3 +1,4 @@
+import { displayMoment } from "@/config/moment-locale.js"
 import { Consumer } from "@smile-health/lib/rabbitmq/consumer.js"
 import { TOPIC } from "@smile-health/lib/rabbitmq/topic.js"
 import { BaseWorker } from "../base.worker.js"
@@ -14,7 +15,6 @@ import { Context } from "hono"
 import { ENTITY_TYPE } from "@/common/constants/entity.js"
 import { applyQtyData } from "./periodic-material-stock.utils.js"
 import { round } from "@smile-health/lib/utils.js"
-import moment from "moment"
 import { Column, Filter } from "@smile-health/lib/excel/types.js"
 import { PaginationOption } from "@/common/schemas/pagination.schema.js"
 import { ActivityRepository } from "../activity/activity.repository.js"
@@ -189,8 +189,8 @@ export class PeriodicMaterialStockWorker extends BaseWorker {
     const { from, to, period, activity_ids, material_ids, entity_id } =
       queryParams
 
-    const startDate = moment(from).format("DD MMM YYYY")
-    const endDate = moment(to).format("DD MMM YYYY")
+    const startDate = displayMoment(from).format("DD MMM YYYY")
+    const endDate = displayMoment(to).format("DD MMM YYYY")
 
     const filterPaginationOption: PaginationOption = {
       is_paginate: false,

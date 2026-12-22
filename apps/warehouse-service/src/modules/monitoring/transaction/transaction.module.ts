@@ -1,3 +1,4 @@
+import { displayMoment } from "@/config/moment-locale.js"
 import { DASHBOARD_TRANSACTION_TYPE } from "@/common/constants/monitoring.js"
 import { BadRequestError } from "@smile-health/lib/error.js"
 import { PaginatedResponse } from "@smile-health/lib/types/paginate.js"
@@ -47,7 +48,7 @@ export class MonitoringTransactionModule {
     const result: MonitoringTransactionChartDTO = {}
 
     const serieses = generateMonitoringTransactionSeries(c)
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     const { records: entities } = await this.entityRepo.fetchEntities(
       c,
@@ -180,7 +181,7 @@ export class MonitoringTransactionModule {
     result.by_month = Object.entries(monthTotal).map(([monthKey, val]) => {
       const [year, month] = monthKey.split("-")
 
-      const monthNameT = moment(`${year}-${month}`).format("MMMM")
+      const monthNameT = displayMoment(`${year}-${month}`).format("MMMM")
 
       return {
         year: Number(year ?? 0),

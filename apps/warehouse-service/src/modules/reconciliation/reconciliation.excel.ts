@@ -1,3 +1,4 @@
+import { displayMoment } from "@/config/moment-locale.js"
 import { Context } from "hono"
 import moment from "moment"
 import {
@@ -33,7 +34,7 @@ export class ReconciliationExcel {
     const monthColumn: Column[] = Array.from({ length: 12 }, (_, i) => {
       const year = moment(queryParams.start_date).format("YYYY")
       const monthKey = moment(`${year}-${i + 1}`).format("YYYY-MM")
-      const monthValue = moment().month(i).format("MMMM")
+      const monthValue = displayMoment().month(i).format("MMMM")
       return { key: monthKey, header: monthValue, width: 20 }
     })
 
@@ -100,8 +101,8 @@ export class ReconciliationExcel {
     const { activity_id, province_id, regency_id, entity_id, entity_tag_id } =
       queryParams
 
-    const startDate = moment(queryParams.start_date).format("DD MMMM YYYY")
-    const endDate = moment(queryParams.end_date).format("DD MMMM YYYY")
+    const startDate = displayMoment(queryParams.start_date).format("DD MMMM YYYY")
+    const endDate = displayMoment(queryParams.end_date).format("DD MMMM YYYY")
 
     const filterPaginationOption: PaginationOption = {
       is_paginate: false,

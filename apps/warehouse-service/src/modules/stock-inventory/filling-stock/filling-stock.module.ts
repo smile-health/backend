@@ -193,7 +193,7 @@ export class FillingStockModule extends BaseModule {
       data: {
         categories,
         dataset: processedData,
-        type: generateFillingStockTypes(),
+        type: generateFillingStockTypes(c),
       },
       ...pagination,
     }
@@ -272,7 +272,7 @@ export class FillingStockModule extends BaseModule {
       data: {
         categories: categories,
         dataset: processedData,
-        type: generateFillingStockTypes(),
+        type: generateFillingStockTypes(c),
       },
       ...pagination,
     }
@@ -373,7 +373,7 @@ export class FillingStockModule extends BaseModule {
       data: {
         categories: materialColumns,
         dataset: processedData,
-        type: generateFillingStockTypes(),
+        type: generateFillingStockTypes(c),
       },
       ...pagination,
     }
@@ -450,7 +450,7 @@ export class FillingStockModule extends BaseModule {
       data: {
         categories: categories,
         dataset: processedData,
-        type: generateFillingStockTypes(),
+        type: generateFillingStockTypes(c),
       },
       ...pagination,
     }

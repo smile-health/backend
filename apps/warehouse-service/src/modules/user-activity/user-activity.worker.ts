@@ -1,3 +1,4 @@
+import { displayMoment } from "@/config/moment-locale.js"
 import { DB } from "@/common/infrastructure/database/types/db.js"
 import { MultiSheetZipExporter } from "@smile-health/lib/excel/multi-sheet-zip.js"
 import { Consumer } from "@smile-health/lib/rabbitmq/consumer.js"
@@ -92,7 +93,7 @@ export class UserActivityWorker extends BaseWorker {
         await exporter.addCell(groupId, sheetName, "B2", moment(queryParams.from).format("YYYY"))
 
         await exporter.addCell(groupId, sheetName, "A3", c.var.t("common.month"))
-        await exporter.addCell(groupId, sheetName, "B3", moment(queryParams.from).format("MMMM"))
+        await exporter.addCell(groupId, sheetName, "B3", displayMoment(queryParams.from).format("MMMM"))
 
         await exporter.addCell(groupId, sheetName, "A4", c.var.t("common.entityorfaskes"))
         await exporter.addCell(groupId, sheetName, "B4", "")
@@ -188,7 +189,7 @@ export class UserActivityWorker extends BaseWorker {
 
         // Date headers
         const monthYearText =
-            moment(queryParams.from).format("MMMM") +
+            displayMoment(queryParams.from).format("MMMM") +
             " " +
             moment(queryParams.from).format("YYYY")
 

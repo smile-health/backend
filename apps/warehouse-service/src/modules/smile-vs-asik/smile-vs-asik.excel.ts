@@ -1,3 +1,5 @@
+import { serverText } from "@/common/i18n/server-texts.js"
+import { displayMoment } from "@/config/moment-locale.js"
 import { Context } from "hono"
 import moment from "moment"
 import {
@@ -48,37 +50,37 @@ export class SmileVsAsikExcel {
       },
       {
         key: "smile_consumed",
-        header: "Konsumsi SMILE",
+        header: serverText(c, "smile_vs_asik.export.smile_consumption"),
         width: 20,
       },
       {
         key: "asik_coverage",
-        header: "Cakupan ASIK",
+        header: serverText(c, "smile_vs_asik.export.asik_coverage"),
         width: 20,
       },
       {
         key: "percentage",
-        header: "Persentase",
+        header: serverText(c, "smile_vs_asik.export.percentage"),
         width: 15,
       },
       {
         key: "dose_per_vial",
-        header: "Jumlah Dosis per Vial",
+        header: serverText(c, "smile_vs_asik.export.dose_per_vial"),
         width: 20,
       },
       {
         key: "usage_index",
-        header: "Indeks Pemakaian",
+        header: serverText(c, "smile_vs_asik.export.usage_index"),
         width: 20,
       },
       {
         key: "target",
-        header: "Sasaran",
+        header: serverText(c, "smile_vs_asik.export.target"),
         width: 15,
       },
       {
         key: "scope",
-        header: "Cakupan",
+        header: serverText(c, "smile_vs_asik.export.coverage"),
         width: 15,
       },
     ]
@@ -120,8 +122,8 @@ export class SmileVsAsikExcel {
       target_year,
     } = queryParams
 
-    const startDate = moment(queryParams.from).format("DD MMMM YYYY")
-    const endDate = moment(queryParams.to).format("DD MMMM YYYY")
+    const startDate = displayMoment(queryParams.from).format("DD MMMM YYYY")
+    const endDate = displayMoment(queryParams.to).format("DD MMMM YYYY")
 
     const filterPaginationOption: PaginationOption = {
       is_paginate: false,
@@ -179,15 +181,15 @@ export class SmileVsAsikExcel {
 
     const filters: Filter[] = [
       {
-        key: "Periode SMILE (Dari)",
+        key: serverText(c, "smile_vs_asik.export.smile_period_from"),
         value: startDate,
       },
       {
-        key: "Periode SMILE (Sampai)",
+        key: serverText(c, "smile_vs_asik.export.smile_period_to"),
         value: endDate,
       },
       {
-        key: "Periode ASIK",
+        key: serverText(c, "smile_vs_asik.export.asik_period"),
         value: `${startDate} - ${endDate}`,
       },
       {
@@ -228,16 +230,21 @@ export class SmileVsAsikExcel {
             : c.var.t("common.all"),
       },
       {
-        key: "Region",
-        value: region === 1 ? "Vendor" : region === 2 ? "Customer" : "All",
+        key: serverText(c, "smile_vs_asik.export.region"),
+        value:
+          region === 1
+            ? serverText(c, "smile_vs_asik.export.vendor")
+            : region === 2
+              ? serverText(c, "smile_vs_asik.export.customer")
+              : c.var.t("common.all"),
       },
       {
-        key: "Tahun Target",
+        key: serverText(c, "smile_vs_asik.export.target_year"),
         value: target_year || "-",
       },
       {
-        key: "Waktu Export",
-        value: moment().format("DD MMMM YYYY HH:mm:ss"),
+        key: serverText(c, "smile_vs_asik.export.exported_at"),
+        value: displayMoment().format("DD MMMM YYYY HH:mm:ss"),
       },
     ]
 

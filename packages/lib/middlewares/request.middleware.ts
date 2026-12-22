@@ -3,6 +3,7 @@ import { createMiddleware } from "hono/factory";
 import momentTZ from "moment-timezone";
 import { ValidationError } from "../error.js";
 import i18n from "../i18n.js";
+import { resolveLanguage } from "../language.js";
 import { Event } from "../rabbitmq/type.js";
 
 declare module "hono" {
@@ -15,19 +16,15 @@ declare module "hono" {
 }
 
 export class RequestMiddleware {
-  #setLanguage(c: Context) {
-    let language: string =
-      c.req.header("accept-language")?.toLowerCase() ?? "en";
-    const allowedLanguage: Array<string> = ["en", "id"];
-    const isAllowed = allowedLanguage.some((lang) => lang === language);
-    if (!isAllowed) {
-      language = "en";
-    }
+  async #setLanguage(c: Context) {
+    const language = resolveLanguage(c.req.header("accept-language"));
+
+    // Instance i18n dipakai bersama semua permintaan. Mengganti bahasanya di
+    // sini membuat bahasa bocor ke permintaan lain yang sedang berjalan.
+    const t = await i18n.cloneInstance().changeLanguage(language);
 
     c.set("language", language);
-
-    i18n.changeLanguage(language);
-    c.set("t", i18n.t);
+    c.set("t", t);
   }
 
   #validateParamID(c: Context) {
@@ -77,7 +74,7 @@ export class RequestMiddleware {
   }
 
   handle = createMiddleware(async (c, next) => {
-    this.#setLanguage(c);
+    await this.#setLanguage(c);
     this.#validateParamID(c);
     this.#registerContextFunctions(c);
 

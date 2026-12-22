@@ -207,7 +207,7 @@ export class AbnormalStockModule extends BaseModule {
       data: {
         categories,
         dataset: processedData,
-        type: generateAbnormalStockTypes(),
+        type: generateAbnormalStockTypes(c),
       },
       ...pagination,
     }
@@ -286,7 +286,7 @@ export class AbnormalStockModule extends BaseModule {
       data: {
         categories: categories,
         dataset: processedData,
-        type: generateAbnormalStockTypes(),
+        type: generateAbnormalStockTypes(c),
       },
       ...pagination,
     }
@@ -387,7 +387,7 @@ export class AbnormalStockModule extends BaseModule {
       data: {
         categories: materialColumns,
         dataset: processedData,
-        type: generateAbnormalStockTypes(),
+        type: generateAbnormalStockTypes(c),
       },
       ...pagination,
     }
@@ -464,7 +464,7 @@ export class AbnormalStockModule extends BaseModule {
       data: {
         categories: categories,
         dataset: processedData,
-        type: generateAbnormalStockTypes(),
+        type: generateAbnormalStockTypes(c),
       },
       ...pagination,
     }
