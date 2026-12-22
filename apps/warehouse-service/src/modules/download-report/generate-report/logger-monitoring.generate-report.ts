@@ -1,3 +1,4 @@
+import { localizeMoment } from "@/config/moment-locale.js"
 import { DB } from "@/common/infrastructure/database/types/db.js"
 import { Context } from "@smile-health/lib/types/context.js"
 import { LoggerMonitoringRepository } from "../../logger-monitoring/logger-monitoring.repository.js"
@@ -200,15 +201,15 @@ export class LoggerMonitoringGenerateReport {
       },
       {
         key: c.var.t("download-report.column.period_start"),
-        value: moment().year(year).startOf("year").format("MMMM YYYY"),
+        value: localizeMoment(moment().year(year).startOf("year")).format("MMMM YYYY"),
       },
       {
         key: c.var.t("download-report.column.period_end"),
-        value: moment().format("MMMM YYYY"),
+        value: localizeMoment(moment()).format("MMMM YYYY"),
       },
       {
         key: c.var.t("download-report.column.print_date"),
-        value: moment().tz("Asia/Jakarta").format("DD MMMM YYYY"),
+        value: localizeMoment(moment().tz("Asia/Jakarta")).format("DD MMMM YYYY"),
       },
     ]
 

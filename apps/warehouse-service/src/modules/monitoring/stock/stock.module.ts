@@ -1,3 +1,4 @@
+import { displayMoment } from "@/config/moment-locale.js"
 import { KFA_LEVEL_CODE } from "@/common/constants/material.js"
 import {
   DASHBOARD_STOCK_INFORMATION_TYPE,
@@ -90,7 +91,7 @@ export class MonitoringStockModule {
         return item.month === month && item.year === year
       })
 
-      const monthNameT = moment(`${year}-${month}`).format("MMMM")
+      const monthNameT = displayMoment(`${year}-${month}`).format("MMMM")
 
       return {
         year: year,
@@ -147,7 +148,7 @@ export class MonitoringStockModule {
           return item.exp_month === month && item.exp_year === year
         })
 
-        const monthNameT = moment(`${year}-${month}`).format("MMMM")
+        const monthNameT = displayMoment(`${year}-${month}`).format("MMMM")
 
         return {
           exp_year: year,
@@ -349,7 +350,7 @@ export class MonitoringStockModule {
     )
     const rows: RowType[][] = []
     const timeZone = c.req.header("Timezone") ?? "UTC"
-    const language = c.req.header("Accept-Language") ?? "en"
+    const language = c.var.language
     const informationTypeLabel =
       queryParams.information_type ===
       DASHBOARD_STOCK_INFORMATION_TYPE.STOCK_ON_HAND

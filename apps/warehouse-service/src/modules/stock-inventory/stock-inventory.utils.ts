@@ -1,3 +1,4 @@
+import { localizeMoment } from "@/config/moment-locale.js"
 import moment from "moment"
 import {
   StockInventoryData,
@@ -81,7 +82,7 @@ export function generatePeriodCategories(
   // Convert to categories format for the new API structure
   const categories: PeriodDTO[] = intervalPeriod.map((periodLabel) => {
     const periodMoment = moment(periodLabel, unitFormatDate)
-    const displayLabel = periodMoment.format(strFormat)
+    const displayLabel = localizeMoment(periodMoment).format(strFormat)
 
     return {
       id: periodLabel,

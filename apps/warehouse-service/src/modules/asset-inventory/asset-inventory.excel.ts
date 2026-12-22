@@ -1,8 +1,10 @@
+import { serverText } from "@/common/i18n/server-texts.js"
+import { displayMoment, localizeMoment } from "@/config/moment-locale.js"
+import momentTZ from "moment-timezone"
 import { PaginationOption } from "@/common/schemas/pagination.schema.js"
 import { ExcelExportOption } from "@/common/types/excel.js"
 import { Column, Filter } from "@smile-health/lib/excel/types.js"
 import { Context } from "hono"
-import moment from "moment-timezone"
 import { MasterDataRepository } from "../../common/repositories/master-data.repository.js"
 import { EntityTagRepository } from "../entity-tag/entity-tag.repository.js"
 import { RegionRepository } from "../region/region.repository.js"
@@ -40,8 +42,8 @@ export class AssetInventoryExcel {
     } = queryParams
     const { t } = c.var
 
-    const startDate = moment(queryParams.from).format("DD MMMM YYYY")
-    const endDate = moment(queryParams.to).format("DD MMMM YYYY")
+    const startDate = displayMoment(queryParams.from).format("DD MMMM YYYY")
+    const endDate = displayMoment(queryParams.to).format("DD MMMM YYYY")
 
     const filterPaginationOption: PaginationOption = {
       is_paginate: false,
@@ -150,7 +152,9 @@ export class AssetInventoryExcel {
       },
       {
         key: t("common.export_time"),
-        value: c.toLocalDate(new Date(), "DD MMMM YYYY HH:mm:ss"),
+        value: localizeMoment(
+          momentTZ().tz(c.req.header("Timezone") || "UTC")
+        ).format("DD MMMM YYYY HH:mm:ss"),
       },
       {
         key: t("common.period"),
@@ -202,7 +206,7 @@ export class AssetInventoryExcel {
             : t("common.all"),
       },
       {
-        key: "Status",
+        key: t("common.status"),
         value:
           statuses && statuses.length > 0
             ? statuses
@@ -348,7 +352,7 @@ export class AssetInventoryExcel {
         })
       }
 
-      tableColumns.push({ key: "total", header: "Total", width: 20 })
+      tableColumns.push({ key: "total", header: serverText(c, "common.total"), width: 20 })
     }
 
     const tableExportData = tableData.data.map((item, index: number) => {
@@ -392,7 +396,7 @@ export class AssetInventoryExcel {
         })
       }
 
-      overviewColumns.push({ key: "total", header: "Total", width: 20 })
+      overviewColumns.push({ key: "total", header: serverText(c, "common.total"), width: 20 })
     }
 
     const overviewExportData = overviewData.data.map((item, index: number) => {

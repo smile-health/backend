@@ -1,3 +1,4 @@
+import { setAttachmentHeaders } from "@smile-health/lib/attachment.js"
 import { USER_ROLE } from "@/common/constants/role.js"
 import { RoleMiddleware } from "@/common/middlewares/role-validation.middleware.js"
 import { Hono } from "hono"
@@ -87,12 +88,7 @@ export class DownloadReportController extends BaseController {
         }
 
         // set headers
-        c.res.headers.set(
-          "Content-Disposition",
-          `attachment; filename="${filename}"`
-        )
-        c.res.headers.set("Access-Control-Expose-Headers", "Filename")
-        c.res.headers.set("Filename", filename)
+        setAttachmentHeaders(c.res.headers, filename)
         c.res.headers.set("Content-Type", "application/zip")
 
         return new Response(fileStream, { headers: c.res.headers })

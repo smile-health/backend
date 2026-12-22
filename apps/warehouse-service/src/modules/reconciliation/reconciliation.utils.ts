@@ -1,3 +1,4 @@
+import { displayMoment } from "@/config/moment-locale.js"
 import moment from "moment"
 import {
   ReconciliationBarReportDTO,
@@ -38,7 +39,7 @@ export function formatBarData({
     const data = reconByMonth.find((el) => el.year === year && el.month === i)
 
     const label = `${year}-${month}`
-    const col = moment(label).format("MMM YYYY")
+    const col = displayMoment(label).format("MMM YYYY")
 
     intervalPeriod.push(label)
     column.push({ label: col })

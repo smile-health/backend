@@ -1,3 +1,4 @@
+import { displayMoment } from "@/config/moment-locale.js"
 import { Context } from "hono"
 import moment from "moment"
 import {
@@ -369,8 +370,8 @@ export class ConsumptionSupplyExcel {
       material_ids,
     } = queryParams
 
-    const startDate = moment(queryParams.from).format("DD MMMM YYYY")
-    const endDate = moment(queryParams.to).format("DD MMMM YYYY")
+    const startDate = displayMoment(queryParams.from).format("DD MMMM YYYY")
+    const endDate = displayMoment(queryParams.to).format("DD MMMM YYYY")
 
     const filterPaginationOption: PaginationOption = {
       is_paginate: false,

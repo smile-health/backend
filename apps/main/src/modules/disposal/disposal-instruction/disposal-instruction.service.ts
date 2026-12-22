@@ -381,7 +381,8 @@ export class DisposalInstructionService {
             ...item,
             waste_bag_histories: item.waste_bag_histories.map((bag) => ({
               status_id: bag.status,
-              status_label: bag[`status_label_${c.var.language}`],
+              status_label:
+                bag[`status_label_${c.var.language}`] ?? bag.status_label_en,
               updated_at: bag.updated_at,
             })),
           })

@@ -1,4 +1,5 @@
 import { createMiddleware } from "hono/factory";
+import { setAttachmentHeaders } from "../attachment";
 import { BadRequestError, ValidationError } from "../error";
 import { FileRequest } from "../types/file";
 
@@ -14,12 +15,7 @@ export class ExcelMiddleware {
     const filename = c.var.file.filename;
     const buffer = c.var.file.buffer;
 
-    c.res.headers.set(
-      "Content-Disposition",
-      `attachment; filename="${filename}.xlsx"`
-    );
-    c.res.headers.set("Access-Control-Expose-Headers", "Filename");
-    c.res.headers.set("Filename", `${filename}.xlsx`);
+    setAttachmentHeaders(c.res.headers, `${filename}.xlsx`);
     c.res.headers.set(
       "Content-Type",
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"

@@ -1,4 +1,5 @@
 import { Context } from "hono"
+import { preGeneratedReportLanguage } from "./download-report.language.js"
 import { DownloadReportRepository } from "./download-report.repository.js"
 import {
   codeParam,
@@ -67,7 +68,7 @@ export class DownloadReportModule {
     c: Context,
     param: codeParam
   ): Promise<DownloadByCodeMinio> {
-    const lang = c.var.language
+    const lang = preGeneratedReportLanguage(c.var.language)
     const programId = c.var.programId
     const result = await this.downloadReportRepo.getLastIdReportLogs(
       c,

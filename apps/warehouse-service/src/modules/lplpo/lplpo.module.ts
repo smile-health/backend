@@ -1,3 +1,4 @@
+import { displayMoment } from "@/config/moment-locale.js"
 import moment from "moment"
 import { LplpoRepository } from "./lplpo.repository.js"
 import { Context } from "hono"
@@ -71,7 +72,7 @@ export class LplpoModule extends BaseModule {
 
   async exportReport(c: Context, queryParams: any) {
     const monthYear = queryParams.start_date
-      ? moment(queryParams.start_date).format("MMMM_YYYY")
+      ? displayMoment(queryParams.start_date).format("MMMM_YYYY")
       : "Export"
 
     const exportHistoryId = await this.handleAsyncExport(
@@ -92,7 +93,7 @@ export class LplpoModule extends BaseModule {
 
   async exportAllReport(c: Context, queryParams: any) {
     const monthYear = queryParams.start_date
-      ? moment(queryParams.start_date).format("MMMM_YYYY")
+      ? displayMoment(queryParams.start_date).format("MMMM_YYYY")
       : "Export"
 
     const exportHistoryId = await this.handleAsyncExport(

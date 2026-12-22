@@ -1,3 +1,4 @@
+import { serverText } from "@/common/i18n/server-texts.js"
 import { MaterialItemDTO } from "@/modules/material/material.schema.js"
 import {
   ProcessableItem,
@@ -175,14 +176,14 @@ export function processFillingStockData(
  * Generate type array for filling stock responses
  * Used by filling-stock module
  */
-export function generateFillingStockTypes(): Array<{
+export function generateFillingStockTypes(c: Context): Array<{
   key: string
   label: string
 }> {
   return [
     {
       key: "value",
-      label: "Value",
+      label: serverText(c, "common.value"),
     },
   ]
 }

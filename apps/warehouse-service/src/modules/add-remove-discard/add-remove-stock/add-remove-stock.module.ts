@@ -39,7 +39,7 @@ export class AddRemoveStockModule {
     queryParams: AddRemoveStockQueryParams
   ): Promise<AddRemoveDiscardReviewResponseDTO> {
     // Generate period categories
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Get transaction reasons for series (types 7 and 8)
     const reasons =
@@ -92,7 +92,7 @@ export class AddRemoveStockModule {
     download = false
   ): Promise<AddRemoveDiscardPaginatedResponseDTO> {
     // Generate period categories
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Get transaction reasons for series (types 7 and 8)
     const reasons =
@@ -166,7 +166,7 @@ export class AddRemoveStockModule {
     download = false
   ): Promise<AddRemoveDiscardPaginatedResponseDTO> {
     // Generate period categories
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Get transaction reasons for series (types 7 and 8)
     const reasons =
@@ -240,7 +240,7 @@ export class AddRemoveStockModule {
     download = false
   ): Promise<AddRemoveDiscardPaginatedResponseDTO> {
     // Generate period categories
-    const categories = generatePeriods(queryParams)
+    const categories = generatePeriods(queryParams, c)
 
     // Get transaction reasons for series (types 7 and 8)
     const reasons =

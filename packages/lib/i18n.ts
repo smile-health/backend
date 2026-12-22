@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import i18n from "i18next";
+import { existsSync, readFileSync } from "fs";
 import Backend from "i18next-fs-backend";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
+import { SUPPORTED_LANGUAGES } from "./language.js";
 import { logger } from "./logger.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -50,13 +52,43 @@ const getTranslations = async (lang: string) => {
   }
 };
 
+/** Tolgee menang; berkas lang/ lokal hanya mengisi kunci yang tidak ada di Tolgee. */
+export const mergeTranslations = (local: any, remote: any): any => {
+  if (remote === null || remote === undefined) return local;
+  if (typeof local !== "object" || typeof remote !== "object") return remote;
+  const merged = { ...local };
+  for (const key of Object.keys(remote)) {
+    merged[key] = mergeTranslations(local?.[key], remote[key]);
+  }
+  return merged;
+};
+
+const readLocalTranslations = (lang: string) => {
+  const path = join(__dirname, `./lang/${lang}.json`);
+  return existsSync(path) ? JSON.parse(readFileSync(path, "utf-8")) : undefined;
+};
+
+const loadLocalResources = () =>
+  Object.fromEntries(
+    SUPPORTED_LANGUAGES.map((lang) => [
+      lang,
+      { translation: readLocalTranslations(lang) },
+    ])
+  );
+
 export const loadResources = async () => {
   try {
     const languages = await getLanguages();
     const translations = await Promise.all(
       languages.map(async (lang) => {
         const translations = await getTranslations(lang);
-        return { lang, translations };
+        return {
+          lang,
+          translations: mergeTranslations(
+            readLocalTranslations(lang),
+            translations
+          ),
+        };
       })
     );
     logger.info("Tolgee loaded successfully");
@@ -94,7 +126,7 @@ i18n.use(Backend).init({
   initAsync: false,
   lng: "en",
   fallbackLng: "en",
-  resources: await loadResources(),
+  resources: (await loadResources()) ?? loadLocalResources(),
   backend: {
     loadPath: join(__dirname, "./lang/{lng}.json"),
   },

@@ -1,3 +1,4 @@
+import { displayMoment } from "@/config/moment-locale.js"
 import { Context } from "hono"
 import { StockBookQueryParams } from "./stock-book.schema.js"
 import { StockBookRepository } from "./stock-book.repository.js"
@@ -65,7 +66,7 @@ export class StockBookModule extends BaseModule {
     }
 
     const entityName = entitties[0]!.name
-    const monthName = moment(`${year}-${month}`, "YYYY-M").format("MMMM")
+    const monthName = displayMoment(`${year}-${month}`, "YYYY-M").format("MMMM")
 
     const fileName = `${c.var.t("stock_book.label.title")} ${entityName} ${monthName} ${year} - ${moment().format("YYYY MM DD HH:mm:ss")}`
     template.setTitle(fileName)

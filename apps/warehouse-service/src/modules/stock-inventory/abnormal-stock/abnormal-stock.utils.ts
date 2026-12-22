@@ -1,3 +1,4 @@
+import { serverText } from "@/common/i18n/server-texts.js"
 import { MaterialItemDTO } from "@/modules/material/material.schema.js"
 import {
   ProcessableItem,
@@ -173,14 +174,14 @@ export function processAbnormalStockData(
  * Generate type array for abnormal stock responses
  * Used by abnormal-stock module
  */
-export function generateAbnormalStockTypes(): Array<{
+export function generateAbnormalStockTypes(c: Context): Array<{
   key: string
   label: string
 }> {
   return [
     {
       key: "value",
-      label: "Value",
+      label: serverText(c, "common.value"),
     },
   ]
 }

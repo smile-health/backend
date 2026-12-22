@@ -1,3 +1,4 @@
+import { setAttachmentHeaders } from "@smile-health/lib/attachment.js"
 import { BadRequestError } from "@smile-health/lib/error.js"
 import { createMiddleware } from "hono/factory"
 
@@ -14,12 +15,7 @@ export class ExcelMiddleware {
       const filename = c.var.file.filename
       const buffer = c.var.file.buffer
 
-      c.res.headers.set(
-        "Content-Disposition",
-        `attachment; filename="${filename}.${extension}"`
-      )
-      c.res.headers.set("Access-Control-Expose-Headers", "Filename")
-      c.res.headers.set("Filename", `${filename}.${extension}`)
+      setAttachmentHeaders(c.res.headers, `${filename}.${extension}`)
       c.res.headers.set(
         "Content-Type",
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"

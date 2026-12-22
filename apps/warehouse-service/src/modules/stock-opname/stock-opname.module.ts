@@ -1,3 +1,4 @@
+import { displayMoment } from "@/config/moment-locale.js"
 import { Context } from "hono"
 import {
   StockOpnameComplianceResponse,
@@ -22,7 +23,6 @@ import {
 } from "./stock-opname.utils.js"
 import { MaterialRepository } from "../material/material.repository.js"
 import { LocationModule } from "../location/location.module.js"
-import moment from "moment"
 import { PaginationOption } from "@/common/schemas/pagination.schema.js"
 import { EntityRepository } from "../entity/entity.repository.js"
 import { EntityTagRepository } from "../entity-tag/entity-tag.repository.js"
@@ -620,8 +620,8 @@ export class StockOpnameModule extends BaseModule {
       material_ids,
     } = queryParams
 
-    const startDate = moment(queryParams.from).format("DD MMMM YYYY")
-    const endDate = moment(queryParams.to).format("DD MMMM YYYY")
+    const startDate = displayMoment(queryParams.from).format("DD MMMM YYYY")
+    const endDate = displayMoment(queryParams.to).format("DD MMMM YYYY")
 
     const filterPaginationOption: PaginationOption = {
       is_paginate: false,

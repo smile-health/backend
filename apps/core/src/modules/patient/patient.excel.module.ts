@@ -65,7 +65,7 @@ export class PatientExcelModule {
       ),
       excelTemplate.addRows(
         c.var.t(SHEET_MASTER_DATA),
-        language === "en"
+        language !== "id"
           ? [{ name: "M" }, { name: "F" }]
           : [{ name: "L" }, { name: "P" }],
         2,
@@ -121,7 +121,7 @@ export class PatientExcelModule {
       ),
       excelTemplate.addRows(
         c.var.t(SHEET_MASTER_DATA),
-        language === "en"
+        language !== "id"
           ? [{ name: "Yes" }, { name: "No" }]
           : [{ name: "Ya" }, { name: "Tidak" }],
         2,
@@ -129,7 +129,7 @@ export class PatientExcelModule {
       ),
       excelTemplate.addRows(
         c.var.t(SHEET_MASTER_DATA),
-        language === "en"
+        language !== "id"
           ? [{ name: "Yes" }, { name: "No" }]
           : [{ name: "Ya" }, { name: "Tidak" }],
         2,
