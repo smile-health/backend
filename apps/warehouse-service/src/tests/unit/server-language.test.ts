@@ -27,7 +27,7 @@ import { DownloadReportRepository } from "@/modules/download-report/download-rep
 import { COMMITMENT_MONITORING_TEXTS } from "@/modules/monitoring/commitment/commitment.i18n.js"
 import { generatePeriodCategories } from "@/modules/stock-inventory/stock-inventory.utils.js"
 
-const LANGUAGES = ["en", "id", "ar", "ru"] as const
+const LANGUAGES = ["en", "id", "ar", "ru", "zh"] as const
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const ctx = (language: string, vars: object = {}): any => ({
@@ -68,6 +68,7 @@ describe("periode", () => {
     ["id", "Mei 2026", "Minggu 17 2026"],
     ["ar", "مايو 2026", "الأسبوع 17 2026"],
     ["ru", "май 2026", "Неделя 17 2026"],
+    ["zh", "2026年5月", "2026年第17周"],
   ])("%s: label sesuai bahasa", (language, month, week) => {
     runWithDisplayLocale(language, () => {
       const label = (period: string, index: number) =>
@@ -80,7 +81,7 @@ describe("periode", () => {
 })
 
 describe("teks server", () => {
-  it("setiap teks punya keempat bahasa", () => {
+  it("setiap teks punya semua bahasa", () => {
     for (const text of [
       ...Object.values(SERVER_TEXTS),
       ...Object.values(COMMITMENT_MONITORING_TEXTS),
@@ -98,6 +99,7 @@ describe("teks server", () => {
     ["id", "Provinsi", "Durasi offline"],
     ["ar", "المحافظة", "مدة عدم الاتصال"],
     ["ru", "Провинция", "Длительность вне сети"],
+    ["zh", "省", "离线时长"],
   ])("%s: judul kolom Excel status suhu", async (language, first, last) => {
     const buffer = await new AssetMonitoringDeviceExcel().generateSummaryReport(
       ctx(language),
@@ -116,6 +118,7 @@ describe("unduhan", () => {
     ["id", "id"],
     ["ar", "en"],
     ["ru", "en"],
+    ["zh", "en"],
   ])("%s: laporan siap unduh dicari dengan lang %s", async (language, lang) => {
     const queries: { sql: string; parameters: readonly unknown[] }[] = []
     const trx = new Kysely({
@@ -152,6 +155,7 @@ describe("unduhan", () => {
     ["id", "Stok.xlsx"],
     ["ar", "المخزون.xlsx"],
     ["ru", "Запас.xlsx"],
+    ["zh", "库存.xlsx"],
   ])("%s: nama berkas aman di header", async (language, filename) => {
     const res = await app.request("/export", {
       headers: { "Accept-Language": language },

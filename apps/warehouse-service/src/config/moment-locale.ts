@@ -3,6 +3,7 @@ import moment from "moment"
 import "moment/locale/ar.js"
 import "moment/locale/id.js"
 import "moment/locale/ru.js"
+import "moment/locale/zh-cn.js"
 
 // Locale "ar" bawaan moment mengubah digit hasil format() menjadi angka Arab-India (٢٠٢٦-٠١-٠١).
 // Angka di laporan dan label selalu Latin; hanya nama bulan/hari yang mengikuti bahasa.
@@ -10,6 +11,9 @@ moment.updateLocale("ar", {
   preparse: (s: string) => s,
   postformat: (s: string) => s,
 })
+
+// Kode bahasa aplikasi "zh", sedangkan moment menamainya "zh-cn".
+moment.defineLocale("zh", { parentLocale: "zh-cn" })
 
 // Locale global moment selalu "en" dan tidak pernah diganti per permintaan: locale global berlaku
 // untuk seluruh proses, jadi menggantinya membocorkan bahasa ke permintaan lain yang sedang berjalan.
@@ -23,9 +27,26 @@ const displayLocale = new AsyncLocalStorage<string>()
 export const runWithDisplayLocale = <T>(language: string, fn: () => T): T =>
   displayLocale.run(language, fn)
 
+// Pola tanggal di kode berurutan hari-bulan-tahun; bahasa Cina menulis tahun dulu.
+const YEAR_FIRST_LANGUAGES = ["zh"]
+
+const toYearFirstFormat = (format: string) =>
+  format
+    .replace(/\bDD? MMMM? YYYY\b/g, "YYYY年M月D日")
+    .replace(/\bMMMM? YYYY\b/g, "YYYY年M月")
+    .replace(/\bDD? MMMM?\b/g, "M月D日")
+
 /** Salinan moment dengan nama bulan/hari sesuai bahasa. Hanya untuk teks tampilan, bukan query. */
-export const localizeMoment = (date: moment.Moment): moment.Moment =>
-  date.clone().locale(displayLocale.getStore() ?? "en")
+export const localizeMoment = (date: moment.Moment): moment.Moment => {
+  const language = displayLocale.getStore() ?? "en"
+  const localized = date.clone().locale(language)
+  if (YEAR_FIRST_LANGUAGES.includes(language)) {
+    const format = localized.format.bind(localized)
+    localized.format = (template?: string) =>
+      format(template && toYearFirstFormat(template))
+  }
+  return localized
+}
 
 /** moment() untuk teks tampilan. Untuk parameter query tetap pakai moment(). */
 export const displayMoment = (
