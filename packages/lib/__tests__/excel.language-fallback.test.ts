@@ -9,7 +9,7 @@ const load = (lang: string) =>
   JSON.parse(
     readFileSync(new URL(`../lang/${lang}.json`, import.meta.url), "utf-8")
   );
-for (const lang of ["en", "id", "ar", "ru", "zh", "ja", "es"])
+for (const lang of ["en", "id", "ar", "ru", "zh", "ja", "fr", "sw", "es"])
   i18n.addResourceBundle(lang, "translation", load(lang), true, true);
 
 const template = (name: string) =>
@@ -24,7 +24,7 @@ async function* rows() {
 }
 
 describe("ExcelTemplate language fallback", () => {
-  for (const lang of ["ar", "ru", "zh", "ja", "es"])
+  for (const lang of ["ar", "ru", "zh", "ja", "fr", "sw", "es"])
     for (const processor of [PROCESSOR.XLSXPOPULATE, PROCESSOR.EXCELJS])
       test(`${lang} uses the English template and finds its sheets (processor ${processor})`, async () => {
         const excel = new Template(undefined, undefined, processor);

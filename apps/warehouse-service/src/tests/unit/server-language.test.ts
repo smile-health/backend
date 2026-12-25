@@ -27,7 +27,7 @@ import { DownloadReportRepository } from "@/modules/download-report/download-rep
 import { COMMITMENT_MONITORING_TEXTS } from "@/modules/monitoring/commitment/commitment.i18n.js"
 import { generatePeriodCategories } from "@/modules/stock-inventory/stock-inventory.utils.js"
 
-const LANGUAGES = ["en", "id", "ar", "ru", "zh", "ja", "es"] as const
+const LANGUAGES = ["en", "id", "ar", "ru", "zh", "ja", "fr", "sw", "es"] as const
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const ctx = (language: string, vars: object = {}): any => ({
@@ -70,6 +70,8 @@ describe("periode", () => {
     ["ru", "май 2026", "Неделя 17 2026"],
     ["zh", "2026年5月", "2026年第17周"],
     ["ja", "2026年5月", "2026年第17週"],
+    ["fr", "mai 2026", "Semaine 17 2026"],
+    ["sw", "Mei 2026", "Wiki ya 17, 2026"],
     ["es", "mayo 2026", "Semana 17 2026"],
   ])("%s: label sesuai bahasa", (language, month, week) => {
     runWithDisplayLocale(language, () => {
@@ -103,6 +105,8 @@ describe("teks server", () => {
     ["ru", "Провинция", "Длительность вне сети"],
     ["zh", "省", "离线时长"],
     ["ja", "州", "オフライン時間"],
+    ["fr", "Province", "Durée hors ligne"],
+    ["sw", "Mkoa", "Muda wa nje ya mtandao"],
     ["es", "Provincia", "Duración sin conexión"],
   ])("%s: judul kolom Excel status suhu", async (language, first, last) => {
     const buffer = await new AssetMonitoringDeviceExcel().generateSummaryReport(
@@ -124,6 +128,8 @@ describe("unduhan", () => {
     ["ru", "en"],
     ["zh", "en"],
     ["ja", "en"],
+    ["fr", "en"],
+    ["sw", "en"],
     ["es", "en"],
   ])("%s: laporan siap unduh dicari dengan lang %s", async (language, lang) => {
     const queries: { sql: string; parameters: readonly unknown[] }[] = []
@@ -163,6 +169,8 @@ describe("unduhan", () => {
     ["ru", "Запас.xlsx"],
     ["zh", "库存.xlsx"],
     ["ja", "在庫.xlsx"],
+    ["fr", "Stock.xlsx"],
+    ["sw", "Akiba.xlsx"],
     ["es", "Existencias.xlsx"],
   ])("%s: nama berkas aman di header", async (language, filename) => {
     const res = await app.request("/export", {
