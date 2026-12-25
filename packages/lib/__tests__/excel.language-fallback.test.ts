@@ -9,7 +9,7 @@ const load = (lang: string) =>
   JSON.parse(
     readFileSync(new URL(`../lang/${lang}.json`, import.meta.url), "utf-8")
   );
-for (const lang of ["en", "id", "ar", "ru", "zh", "ja"])
+for (const lang of ["en", "id", "ar", "ru", "zh", "ja", "hi"])
   i18n.addResourceBundle(lang, "translation", load(lang), true, true);
 
 const template = (name: string) =>

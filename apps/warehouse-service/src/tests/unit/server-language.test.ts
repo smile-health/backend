@@ -27,7 +27,7 @@ import { DownloadReportRepository } from "@/modules/download-report/download-rep
 import { COMMITMENT_MONITORING_TEXTS } from "@/modules/monitoring/commitment/commitment.i18n.js"
 import { generatePeriodCategories } from "@/modules/stock-inventory/stock-inventory.utils.js"
 
-const LANGUAGES = ["en", "id", "ar", "ru", "zh", "ja"] as const
+const LANGUAGES = ["en", "id", "ar", "ru", "zh", "ja", "hi"] as const
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const ctx = (language: string, vars: object = {}): any => ({
@@ -70,6 +70,7 @@ describe("periode", () => {
     ["ru", "май 2026", "Неделя 17 2026"],
     ["zh", "2026年5月", "2026年第17周"],
     ["ja", "2026年5月", "2026年第17週"],
+    ["hi", "मई 2026", "सप्ताह 17, 2026"],
   ])("%s: label sesuai bahasa", (language, month, week) => {
     runWithDisplayLocale(language, () => {
       const label = (period: string, index: number) =>
@@ -102,6 +103,7 @@ describe("teks server", () => {
     ["ru", "Провинция", "Длительность вне сети"],
     ["zh", "省", "离线时长"],
     ["ja", "州", "オフライン時間"],
+    ["hi", "प्रांत", "ऑफ़लाइन अवधि"],
   ])("%s: judul kolom Excel status suhu", async (language, first, last) => {
     const buffer = await new AssetMonitoringDeviceExcel().generateSummaryReport(
       ctx(language),
@@ -122,6 +124,7 @@ describe("unduhan", () => {
     ["ru", "en"],
     ["zh", "en"],
     ["ja", "en"],
+    ["hi", "en"],
   ])("%s: laporan siap unduh dicari dengan lang %s", async (language, lang) => {
     const queries: { sql: string; parameters: readonly unknown[] }[] = []
     const trx = new Kysely({
@@ -160,6 +163,7 @@ describe("unduhan", () => {
     ["ru", "Запас.xlsx"],
     ["zh", "库存.xlsx"],
     ["ja", "在庫.xlsx"],
+    ["hi", "स्टॉक.xlsx"],
   ])("%s: nama berkas aman di header", async (language, filename) => {
     const res = await app.request("/export", {
       headers: { "Accept-Language": language },
