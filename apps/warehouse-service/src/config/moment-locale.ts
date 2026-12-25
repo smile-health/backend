@@ -7,12 +7,25 @@ import "moment/locale/zh-cn.js"
 import "moment/locale/ja.js"
 import "moment/locale/fr.js"
 import "moment/locale/sw.js"
+import "moment/locale/es.js"
+import "moment/locale/hi.js"
 
 // Locale "ar" bawaan moment mengubah digit hasil format() menjadi angka Arab-India (٢٠٢٦-٠١-٠١).
 // Angka di laporan dan label selalu Latin; hanya nama bulan/hari yang mengikuti bahasa.
 moment.updateLocale("ar", {
   preparse: (s: string) => s,
   postformat: (s: string) => s,
+})
+
+// Locale "hi" bawaan moment juga mengubah digit (०-९). Nama bulan ditulis dengan anusvara supaya
+// sama dengan Intl (सितंबर, bukan सितम्बर).
+moment.updateLocale("hi", {
+  preparse: (s: string) => s,
+  postformat: (s: string) => s,
+  months:
+    "जनवरी_फ़रवरी_मार्च_अप्रैल_मई_जून_जुलाई_अगस्त_सितंबर_अक्टूबर_नवंबर_दिसंबर".split(
+      "_"
+    ),
 })
 
 // Kode bahasa aplikasi "zh", sedangkan moment menamainya "zh-cn".
