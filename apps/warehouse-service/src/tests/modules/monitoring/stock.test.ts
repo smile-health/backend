@@ -3,7 +3,12 @@ import { describe, it, beforeAll } from "vitest"
 import axios, { AxiosError } from "axios"
 import { StatusCodes } from "http-status-codes"
 
-import { BASE_URL, BASE_HEADERS, login } from "../../utils/global-setup.js"
+import {
+  BASE_URL,
+  BASE_HEADERS,
+  HAS_TEST_API,
+  login,
+} from "../../utils/global-setup.js"
 
 interface StockChartResponse {
   date: string
@@ -26,7 +31,7 @@ interface StockListResponse {
   }>
 }
 
-describe("Stock Monitoring API HTTP Integration Tests", () => {
+describe.skipIf(!HAS_TEST_API)("Stock Monitoring API HTTP Integration Tests", () => {
   const baseUrl = `${BASE_URL}/warehouse-report/monitoring`
   let authHeaders: typeof BASE_HEADERS
 
