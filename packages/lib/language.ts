@@ -1,5 +1,5 @@
 /** Bahasa yang didukung untuk teks yang dibuat server. */
-export const SUPPORTED_LANGUAGES = ["en", "id", "ar", "ru", "zh", "ja"] as const;
+export const SUPPORTED_LANGUAGES = ["en", "id", "ar", "ru", "zh", "ja", "fr"] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
 /** Header Accept-Language (mis. "ar-SA,ar;q=0.9") -> "ar"; selain yang didukung -> "en". */
