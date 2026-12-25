@@ -19,6 +19,7 @@ export const SERVER_TEXTS = {
     zh: "合计",
     ja: "合計",
     fr: "Total",
+    sw: "Jumla",
   },
   "common.value": {
     en: "Value",
@@ -28,6 +29,7 @@ export const SERVER_TEXTS = {
     zh: "数值",
     ja: "値",
     fr: "Valeur",
+    sw: "Thamani",
   },
   "common.week_year": {
     en: "Week {week} {year}",
@@ -37,6 +39,7 @@ export const SERVER_TEXTS = {
     zh: "{year}年第{week}周",
     ja: "{year}年第{week}週",
     fr: "Semaine {week} {year}",
+    sw: "Wiki ya {week}, {year}",
   },
   "common.province": {
     en: "Province",
@@ -46,6 +49,7 @@ export const SERVER_TEXTS = {
     zh: "省",
     ja: "州",
     fr: "Province",
+    sw: "Mkoa",
   },
   "common.regency": {
     en: "City/District",
@@ -55,6 +59,7 @@ export const SERVER_TEXTS = {
     zh: "市/县",
     ja: "県・市",
     fr: "District/Ville",
+    sw: "Wilaya/Jiji",
   },
   "common.entity_id": {
     en: "ID",
@@ -64,6 +69,7 @@ export const SERVER_TEXTS = {
     zh: "ID",
     ja: "ID",
     fr: "ID",
+    sw: "ID",
   },
   "common.entity": {
     en: "Asset Name",
@@ -73,6 +79,7 @@ export const SERVER_TEXTS = {
     zh: "资产名称",
     ja: "資産名",
     fr: "Nom de l’équipement",
+    sw: "Jina la mali",
   },
   "common.entity_tag": {
     en: "Tag",
@@ -82,6 +89,7 @@ export const SERVER_TEXTS = {
     zh: "标签",
     ja: "タグ",
     fr: "Étiquette",
+    sw: "Lebo",
   },
   "dashboard.temp_status.sheet": {
     en: "Temperature Status",
@@ -91,6 +99,7 @@ export const SERVER_TEXTS = {
     zh: "温度状态",
     ja: "温度ステータス",
     fr: "État de la température",
+    sw: "Hali ya halijoto",
   },
   "dashboard.temp_status.header.less_than_temp": {
     en: "Below temperature range",
@@ -100,6 +109,7 @@ export const SERVER_TEXTS = {
     zh: "低于温度范围",
     ja: "温度範囲未満",
     fr: "Sous la plage de température",
+    sw: "Chini ya kiwango cha halijoto",
   },
   "dashboard.temp_status.header.between_temp_low": {
     en: "Between temperatures",
@@ -109,6 +119,7 @@ export const SERVER_TEXTS = {
     zh: "温度区间之间",
     ja: "温度範囲の間",
     fr: "Entre les températures",
+    sw: "Kati ya viwango vya halijoto",
   },
   "dashboard.temp_status.header.normal_temp": {
     en: "Normal temperature",
@@ -118,6 +129,7 @@ export const SERVER_TEXTS = {
     zh: "温度正常",
     ja: "正常温度",
     fr: "Température normale",
+    sw: "Halijoto ya kawaida",
   },
   "dashboard.temp_status.header.more_than_temp": {
     en: "Above temperature range",
@@ -127,6 +139,7 @@ export const SERVER_TEXTS = {
     zh: "高于温度范围",
     ja: "温度範囲超過",
     fr: "Au-dessus de la plage de température",
+    sw: "Juu ya kiwango cha halijoto",
   },
   "dashboard.temp_status.header.offline": {
     en: "Offline",
@@ -136,6 +149,7 @@ export const SERVER_TEXTS = {
     zh: "离线",
     ja: "オフライン",
     fr: "Hors ligne",
+    sw: "Nje ya mtandao",
   },
   "dashboard.temp_status.header.duration_less_than_temp": {
     en: "Duration below temperature range",
@@ -145,6 +159,7 @@ export const SERVER_TEXTS = {
     zh: "低于温度范围时长",
     ja: "温度範囲未満の時間",
     fr: "Durée sous la plage de température",
+    sw: "Muda chini ya kiwango cha halijoto",
   },
   "dashboard.temp_status.header.duration_between_temp_low": {
     en: "Duration between temperatures",
@@ -154,6 +169,7 @@ export const SERVER_TEXTS = {
     zh: "温度区间之间时长",
     ja: "温度範囲の間の時間",
     fr: "Durée entre les températures",
+    sw: "Muda kati ya viwango vya halijoto",
   },
   "dashboard.temp_status.header.duration_normal_temp": {
     en: "Duration at normal temperature",
@@ -163,6 +179,7 @@ export const SERVER_TEXTS = {
     zh: "温度正常时长",
     ja: "正常温度の時間",
     fr: "Durée à température normale",
+    sw: "Muda wa halijoto ya kawaida",
   },
   "dashboard.temp_status.header.duration_more_than_temp": {
     en: "Duration above temperature range",
@@ -172,6 +189,7 @@ export const SERVER_TEXTS = {
     zh: "高于温度范围时长",
     ja: "温度範囲超過の時間",
     fr: "Durée au-dessus de la plage de température",
+    sw: "Muda juu ya kiwango cha halijoto",
   },
   "dashboard.temp_status.header.duration_offline": {
     en: "Offline duration",
@@ -181,6 +199,7 @@ export const SERVER_TEXTS = {
     zh: "离线时长",
     ja: "オフライン時間",
     fr: "Durée hors ligne",
+    sw: "Muda wa nje ya mtandao",
   },
   "smile_vs_asik.export.smile_consumption": {
     en: "SMILE Consumption",
@@ -190,6 +209,7 @@ export const SERVER_TEXTS = {
     zh: "SMILE消耗",
     ja: "SMILE消費",
     fr: "Consommation SMILE",
+    sw: "Matumizi ya SMILE",
   },
   "smile_vs_asik.export.asik_coverage": {
     en: "ASIK Coverage",
@@ -199,6 +219,7 @@ export const SERVER_TEXTS = {
     zh: "ASIK接种数",
     ja: "ASIK接種数",
     fr: "Couverture ASIK",
+    sw: "Waliochanjwa kwenye ASIK",
   },
   "smile_vs_asik.export.percentage": {
     en: "Percentage",
@@ -208,6 +229,7 @@ export const SERVER_TEXTS = {
     zh: "百分比",
     ja: "割合",
     fr: "Pourcentage",
+    sw: "Asilimia",
   },
   "smile_vs_asik.export.dose_per_vial": {
     en: "Doses per Vial",
@@ -217,6 +239,7 @@ export const SERVER_TEXTS = {
     zh: "每瓶剂数",
     ja: "バイアル当たり回分数",
     fr: "Doses par flacon",
+    sw: "Dozi kwa kila kichupa",
   },
   "smile_vs_asik.export.usage_index": {
     en: "Usage Index",
@@ -226,6 +249,7 @@ export const SERVER_TEXTS = {
     zh: "使用指数",
     ja: "使用指数",
     fr: "Indice d’utilisation",
+    sw: "Kielezo cha matumizi",
   },
   "smile_vs_asik.export.target": {
     en: "Target",
@@ -235,6 +259,7 @@ export const SERVER_TEXTS = {
     zh: "目标人群",
     ja: "対象者",
     fr: "Cible",
+    sw: "Walengwa",
   },
   "smile_vs_asik.export.coverage": {
     en: "Coverage",
@@ -244,6 +269,7 @@ export const SERVER_TEXTS = {
     zh: "接种率",
     ja: "接種率",
     fr: "Couverture",
+    sw: "Kiwango cha chanjo",
   },
   "smile_vs_asik.export.smile_period_from": {
     en: "SMILE Period (From)",
@@ -253,6 +279,7 @@ export const SERVER_TEXTS = {
     zh: "SMILE期间（从）",
     ja: "SMILE期間（開始）",
     fr: "Période SMILE (du)",
+    sw: "Kipindi cha SMILE (kuanzia)",
   },
   "smile_vs_asik.export.smile_period_to": {
     en: "SMILE Period (To)",
@@ -262,6 +289,7 @@ export const SERVER_TEXTS = {
     zh: "SMILE期间（至）",
     ja: "SMILE期間（終了）",
     fr: "Période SMILE (au)",
+    sw: "Kipindi cha SMILE (hadi)",
   },
   "smile_vs_asik.export.asik_period": {
     en: "ASIK Period",
@@ -271,6 +299,7 @@ export const SERVER_TEXTS = {
     zh: "ASIK期间",
     ja: "ASIK期間",
     fr: "Période ASIK",
+    sw: "Kipindi cha ASIK",
   },
   "smile_vs_asik.export.region": {
     en: "Region",
@@ -280,6 +309,7 @@ export const SERVER_TEXTS = {
     zh: "地区",
     ja: "地域",
     fr: "Région",
+    sw: "Eneo",
   },
   "smile_vs_asik.export.vendor": {
     en: "Vendor",
@@ -289,6 +319,7 @@ export const SERVER_TEXTS = {
     zh: "供货方",
     ja: "供給元",
     fr: "Fournisseur",
+    sw: "Msambazaji",
   },
   "smile_vs_asik.export.customer": {
     en: "Customer",
@@ -298,6 +329,7 @@ export const SERVER_TEXTS = {
     zh: "收货方",
     ja: "納入先",
     fr: "Destinataire",
+    sw: "Mpokeaji",
   },
   "smile_vs_asik.export.target_year": {
     en: "Target Year",
@@ -307,6 +339,7 @@ export const SERVER_TEXTS = {
     zh: "目标年份",
     ja: "目標年",
     fr: "Année cible",
+    sw: "Mwaka wa lengo",
   },
   "smile_vs_asik.export.exported_at": {
     en: "Exported At",
@@ -316,6 +349,7 @@ export const SERVER_TEXTS = {
     zh: "导出时间",
     ja: "エクスポート日時",
     fr: "Exporté le",
+    sw: "Data imehamishwa tarehe",
   },
 } satisfies Record<string, LocalizedText>
 

@@ -23,6 +23,7 @@ describe("resolveLanguage", () => {
     ["ja-JP,ja;q=0.9", "ja"],
     ["fr-FR,fr;q=0.9", "fr"],
     ["xx", "en"],
+    ["sw-KE,sw;q=0.9", "sw"],
     ["*", "en"],
   ])("%p -> %p", (header, language) => {
     expect(resolveLanguage(header)).toBe(language as never);
@@ -75,7 +76,7 @@ describe("attachment headers", () => {
 });
 
 test("formatPeriodName keeps Latin digits", () => {
-  for (const language of ["en", "id", "ar", "ru", "zh", "ja", "fr"])
+  for (const language of ["en", "id", "ar", "ru", "zh", "ja", "fr", "sw"])
     expect(formatPeriodName(5, 2026, language)).toContain("2026");
 });
 

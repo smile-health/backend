@@ -11,6 +11,7 @@ describe("moment locale", () => {
     ["zh", "2026年5月1日"],
     ["ja", "2026年5月1日"],
     ["fr", "01 mai 2026"],
+    ["sw", "01 Mei 2026"],
   ])("%s: nama bulan ikut bahasa, digit tetap Latin", (language, label) => {
     runWithDisplayLocale(language, () => {
       expect(displayMoment("2026-05-01").format("DD MMMM YYYY")).toBe(label)
@@ -21,7 +22,7 @@ describe("moment locale", () => {
   })
 
   it("moment() untuk query tidak terpengaruh bahasa permintaan", () => {
-    for (const language of ["en", "id", "ar", "ru", "zh", "ja", "fr"]) {
+    for (const language of ["en", "id", "ar", "ru", "zh", "ja", "fr", "sw"]) {
       runWithDisplayLocale(language, () => {
         expect(moment.locale()).toBe("en")
         expect(moment("2026-01-01").format("YYYY-MM-DD HH:mm:ss")).toBe(
