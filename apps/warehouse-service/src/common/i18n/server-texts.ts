@@ -18,6 +18,9 @@ export const SERVER_TEXTS = {
     ru: "Всего",
     zh: "合计",
     ja: "合計",
+    fr: "Total",
+    sw: "Jumla",
+    es: "Total",
     hi: "कुल",
   },
   "common.value": {
@@ -27,6 +30,9 @@ export const SERVER_TEXTS = {
     ru: "Значение",
     zh: "数值",
     ja: "値",
+    fr: "Valeur",
+    sw: "Thamani",
+    es: "Valor",
     hi: "मान",
   },
   "common.week_year": {
@@ -36,6 +42,9 @@ export const SERVER_TEXTS = {
     ru: "Неделя {week} {year}",
     zh: "{year}年第{week}周",
     ja: "{year}年第{week}週",
+    fr: "Semaine {week} {year}",
+    sw: "Wiki ya {week}, {year}",
+    es: "Semana {week} {year}",
     hi: "सप्ताह {week}, {year}",
   },
   "common.province": {
@@ -45,6 +54,9 @@ export const SERVER_TEXTS = {
     ru: "Провинция",
     zh: "省",
     ja: "州",
+    fr: "Province",
+    sw: "Mkoa",
+    es: "Provincia",
     hi: "प्रांत",
   },
   "common.regency": {
@@ -54,6 +66,9 @@ export const SERVER_TEXTS = {
     ru: "Город/округ",
     zh: "市/县",
     ja: "県・市",
+    fr: "District/Ville",
+    sw: "Wilaya/Jiji",
+    es: "Ciudad/distrito",
     hi: "ज़िला/शहर",
   },
   "common.entity_id": {
@@ -63,6 +78,9 @@ export const SERVER_TEXTS = {
     ru: "ID",
     zh: "ID",
     ja: "ID",
+    fr: "ID",
+    sw: "ID",
+    es: "ID",
     hi: "ID",
   },
   "common.entity": {
@@ -72,6 +90,9 @@ export const SERVER_TEXTS = {
     ru: "Название оборудования",
     zh: "资产名称",
     ja: "資産名",
+    fr: "Nom de l’équipement",
+    sw: "Jina la mali",
+    es: "Nombre del equipo",
     hi: "परिसंपत्ति का नाम",
   },
   "common.entity_tag": {
@@ -81,6 +102,9 @@ export const SERVER_TEXTS = {
     ru: "Тег",
     zh: "标签",
     ja: "タグ",
+    fr: "Étiquette",
+    sw: "Lebo",
+    es: "Etiqueta",
     hi: "टैग",
   },
   "dashboard.temp_status.sheet": {
@@ -90,6 +114,9 @@ export const SERVER_TEXTS = {
     ru: "Статус температуры",
     zh: "温度状态",
     ja: "温度ステータス",
+    fr: "État de la température",
+    sw: "Hali ya halijoto",
+    es: "Estado de temperatura",
     hi: "तापमान स्थिति",
   },
   "dashboard.temp_status.header.less_than_temp": {
@@ -99,6 +126,9 @@ export const SERVER_TEXTS = {
     ru: "Ниже диапазона температуры",
     zh: "低于温度范围",
     ja: "温度範囲未満",
+    fr: "Sous la plage de température",
+    sw: "Chini ya kiwango cha halijoto",
+    es: "Por debajo del rango de temperatura",
     hi: "तापमान सीमा से कम",
   },
   "dashboard.temp_status.header.between_temp_low": {
@@ -108,6 +138,9 @@ export const SERVER_TEXTS = {
     ru: "Между температурами",
     zh: "温度区间之间",
     ja: "温度範囲の間",
+    fr: "Entre les températures",
+    sw: "Kati ya viwango vya halijoto",
+    es: "Entre temperaturas",
     hi: "तापमान सीमा के बीच",
   },
   "dashboard.temp_status.header.normal_temp": {
@@ -117,6 +150,9 @@ export const SERVER_TEXTS = {
     ru: "Нормальная температура",
     zh: "温度正常",
     ja: "正常温度",
+    fr: "Température normale",
+    sw: "Halijoto ya kawaida",
+    es: "Temperatura normal",
     hi: "सामान्य तापमान",
   },
   "dashboard.temp_status.header.more_than_temp": {
@@ -126,6 +162,9 @@ export const SERVER_TEXTS = {
     ru: "Выше диапазона температуры",
     zh: "高于温度范围",
     ja: "温度範囲超過",
+    fr: "Au-dessus de la plage de température",
+    sw: "Juu ya kiwango cha halijoto",
+    es: "Por encima del rango de temperatura",
     hi: "तापमान सीमा से अधिक",
   },
   "dashboard.temp_status.header.offline": {
@@ -135,6 +174,9 @@ export const SERVER_TEXTS = {
     ru: "Не в сети",
     zh: "离线",
     ja: "オフライン",
+    fr: "Hors ligne",
+    sw: "Nje ya mtandao",
+    es: "Sin conexión",
     hi: "ऑफ़लाइन",
   },
   "dashboard.temp_status.header.duration_less_than_temp": {
@@ -144,6 +186,9 @@ export const SERVER_TEXTS = {
     ru: "Длительность ниже диапазона",
     zh: "低于温度范围时长",
     ja: "温度範囲未満の時間",
+    fr: "Durée sous la plage de température",
+    sw: "Muda chini ya kiwango cha halijoto",
+    es: "Duración por debajo del rango",
     hi: "तापमान सीमा से कम की अवधि",
   },
   "dashboard.temp_status.header.duration_between_temp_low": {
@@ -153,6 +198,9 @@ export const SERVER_TEXTS = {
     ru: "Длительность между температурами",
     zh: "温度区间之间时长",
     ja: "温度範囲の間の時間",
+    fr: "Durée entre les températures",
+    sw: "Muda kati ya viwango vya halijoto",
+    es: "Duración entre temperaturas",
     hi: "तापमान सीमा के बीच की अवधि",
   },
   "dashboard.temp_status.header.duration_normal_temp": {
@@ -162,6 +210,9 @@ export const SERVER_TEXTS = {
     ru: "Длительность нормальной температуры",
     zh: "温度正常时长",
     ja: "正常温度の時間",
+    fr: "Durée à température normale",
+    sw: "Muda wa halijoto ya kawaida",
+    es: "Duración a temperatura normal",
     hi: "सामान्य तापमान की अवधि",
   },
   "dashboard.temp_status.header.duration_more_than_temp": {
@@ -171,6 +222,9 @@ export const SERVER_TEXTS = {
     ru: "Длительность выше диапазона",
     zh: "高于温度范围时长",
     ja: "温度範囲超過の時間",
+    fr: "Durée au-dessus de la plage de température",
+    sw: "Muda juu ya kiwango cha halijoto",
+    es: "Duración por encima del rango",
     hi: "तापमान सीमा से अधिक की अवधि",
   },
   "dashboard.temp_status.header.duration_offline": {
@@ -180,6 +234,9 @@ export const SERVER_TEXTS = {
     ru: "Длительность вне сети",
     zh: "离线时长",
     ja: "オフライン時間",
+    fr: "Durée hors ligne",
+    sw: "Muda wa nje ya mtandao",
+    es: "Duración sin conexión",
     hi: "ऑफ़लाइन अवधि",
   },
   "smile_vs_asik.export.smile_consumption": {
@@ -189,6 +246,9 @@ export const SERVER_TEXTS = {
     ru: "Расход SMILE",
     zh: "SMILE消耗",
     ja: "SMILE消費",
+    fr: "Consommation SMILE",
+    sw: "Matumizi ya SMILE",
+    es: "Consumo SMILE",
     hi: "SMILE खपत",
   },
   "smile_vs_asik.export.asik_coverage": {
@@ -198,6 +258,9 @@ export const SERVER_TEXTS = {
     ru: "Охват ASIK",
     zh: "ASIK接种数",
     ja: "ASIK接種数",
+    fr: "Couverture ASIK",
+    sw: "Waliochanjwa kwenye ASIK",
+    es: "Cobertura ASIK",
     hi: "ASIK कवरेज",
   },
   "smile_vs_asik.export.percentage": {
@@ -207,6 +270,9 @@ export const SERVER_TEXTS = {
     ru: "Процент",
     zh: "百分比",
     ja: "割合",
+    fr: "Pourcentage",
+    sw: "Asilimia",
+    es: "Porcentaje",
     hi: "प्रतिशत",
   },
   "smile_vs_asik.export.dose_per_vial": {
@@ -216,6 +282,9 @@ export const SERVER_TEXTS = {
     ru: "Доз во флаконе",
     zh: "每瓶剂数",
     ja: "バイアル当たり回分数",
+    fr: "Doses par flacon",
+    sw: "Dozi kwa kila kichupa",
+    es: "Dosis por vial",
     hi: "प्रति वायल खुराक",
   },
   "smile_vs_asik.export.usage_index": {
@@ -225,6 +294,9 @@ export const SERVER_TEXTS = {
     ru: "Индекс использования",
     zh: "使用指数",
     ja: "使用指数",
+    fr: "Indice d’utilisation",
+    sw: "Kielezo cha matumizi",
+    es: "Índice de uso",
     hi: "उपयोग सूचकांक",
   },
   "smile_vs_asik.export.target": {
@@ -234,6 +306,9 @@ export const SERVER_TEXTS = {
     ru: "Целевая группа",
     zh: "目标人群",
     ja: "対象者",
+    fr: "Cible",
+    sw: "Walengwa",
+    es: "Población objetivo",
     hi: "लक्षित लाभार्थी",
   },
   "smile_vs_asik.export.coverage": {
@@ -243,6 +318,9 @@ export const SERVER_TEXTS = {
     ru: "Охват",
     zh: "接种率",
     ja: "接種率",
+    fr: "Couverture",
+    sw: "Kiwango cha chanjo",
+    es: "Cobertura",
     hi: "कवरेज",
   },
   "smile_vs_asik.export.smile_period_from": {
@@ -252,6 +330,9 @@ export const SERVER_TEXTS = {
     ru: "Период SMILE (с)",
     zh: "SMILE期间（从）",
     ja: "SMILE期間（開始）",
+    fr: "Période SMILE (du)",
+    sw: "Kipindi cha SMILE (kuanzia)",
+    es: "Período SMILE (desde)",
     hi: "SMILE अवधि (से)",
   },
   "smile_vs_asik.export.smile_period_to": {
@@ -261,6 +342,9 @@ export const SERVER_TEXTS = {
     ru: "Период SMILE (по)",
     zh: "SMILE期间（至）",
     ja: "SMILE期間（終了）",
+    fr: "Période SMILE (au)",
+    sw: "Kipindi cha SMILE (hadi)",
+    es: "Período SMILE (hasta)",
     hi: "SMILE अवधि (तक)",
   },
   "smile_vs_asik.export.asik_period": {
@@ -270,6 +354,9 @@ export const SERVER_TEXTS = {
     ru: "Период ASIK",
     zh: "ASIK期间",
     ja: "ASIK期間",
+    fr: "Période ASIK",
+    sw: "Kipindi cha ASIK",
+    es: "Período ASIK",
     hi: "ASIK अवधि",
   },
   "smile_vs_asik.export.region": {
@@ -279,6 +366,9 @@ export const SERVER_TEXTS = {
     ru: "Регион",
     zh: "地区",
     ja: "地域",
+    fr: "Région",
+    sw: "Eneo",
+    es: "Región",
     hi: "क्षेत्र",
   },
   "smile_vs_asik.export.vendor": {
@@ -288,6 +378,9 @@ export const SERVER_TEXTS = {
     ru: "Поставщик",
     zh: "供货方",
     ja: "供給元",
+    fr: "Fournisseur",
+    sw: "Msambazaji",
+    es: "Proveedor",
     hi: "आपूर्तिकर्ता",
   },
   "smile_vs_asik.export.customer": {
@@ -297,6 +390,9 @@ export const SERVER_TEXTS = {
     ru: "Получатель",
     zh: "收货方",
     ja: "納入先",
+    fr: "Destinataire",
+    sw: "Mpokeaji",
+    es: "Destinatario",
     hi: "प्राप्तकर्ता",
   },
   "smile_vs_asik.export.target_year": {
@@ -306,6 +402,9 @@ export const SERVER_TEXTS = {
     ru: "Целевой год",
     zh: "目标年份",
     ja: "目標年",
+    fr: "Année cible",
+    sw: "Mwaka wa lengo",
+    es: "Año de la meta",
     hi: "लक्ष्य वर्ष",
   },
   "smile_vs_asik.export.exported_at": {
@@ -315,6 +414,9 @@ export const SERVER_TEXTS = {
     ru: "Время экспорта",
     zh: "导出时间",
     ja: "エクスポート日時",
+    fr: "Exporté le",
+    sw: "Data imehamishwa tarehe",
+    es: "Exportado el",
     hi: "एक्सपोर्ट का समय",
   },
 } satisfies Record<string, LocalizedText>

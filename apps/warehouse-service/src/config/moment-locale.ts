@@ -5,6 +5,9 @@ import "moment/locale/id.js"
 import "moment/locale/ru.js"
 import "moment/locale/zh-cn.js"
 import "moment/locale/ja.js"
+import "moment/locale/fr.js"
+import "moment/locale/sw.js"
+import "moment/locale/es.js"
 import "moment/locale/hi.js"
 
 // Locale "ar" bawaan moment mengubah digit hasil format() menjadi angka Arab-India (٢٠٢٦-٠١-٠١).

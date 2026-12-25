@@ -22,6 +22,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Годовое обязательство и исполнение - национальный уровень",
     zh: "年度承诺与执行情况 - 国家级",
     ja: "年間コミットメントと実績 - 国レベル",
+    fr: "Engagement annuel et réalisation - Niveau national",
+    sw: "Ahadi ya mwaka dhidi ya utekelezaji - ngazi ya taifa",
+    es: "Compromiso anual vs. ejecución - Nivel nacional",
     hi: "वार्षिक प्रतिबद्धता बनाम उपलब्धि - राष्ट्रीय स्तर",
   },
   title_province: {
@@ -31,6 +34,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Годовое обязательство и исполнение - уровень провинции",
     zh: "年度承诺与执行情况 - 省级",
     ja: "年間コミットメントと実績 - 州レベル",
+    fr: "Engagement annuel et réalisation - Niveau provincial",
+    sw: "Ahadi ya mwaka dhidi ya utekelezaji - ngazi ya mkoa",
+    es: "Compromiso anual vs. ejecución - Nivel provincial",
     hi: "वार्षिक प्रतिबद्धता बनाम उपलब्धि - प्रांतीय स्तर",
   },
   title_annual_needs: {
@@ -40,6 +46,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Годовая потребность и остаток запаса",
     zh: "年度需求与剩余库存",
     ja: "年間必要量と残在庫",
+    fr: "Besoins annuels et stock restant",
+    sw: "Mahitaji ya mwaka na akiba iliyobaki",
+    es: "Necesidades anuales y existencias restantes",
     hi: "वार्षिक आवश्यकता और शेष स्टॉक",
   },
   title_realization_target: {
@@ -49,6 +58,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Исполнение и целевой показатель",
     zh: "执行情况与目标",
     ja: "実績と目標",
+    fr: "Réalisation et cible",
+    sw: "Utekelezaji na lengo",
+    es: "Ejecución y meta",
     hi: "उपलब्धि और लक्ष्य",
   },
   buffer_not_sent: {
@@ -58,6 +70,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Резерв не отправлен",
     zh: "未发送缓冲量",
     ja: "未出荷バッファー",
+    fr: "Stock tampon non expédié",
+    sw: "Akiba ya tahadhari isiyotumwa",
+    es: "Reserva no enviada",
     hi: "न भेजा गया बफ़र",
   },
   buffer_sent: {
@@ -67,6 +82,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Резерв отправлен",
     zh: "已发送缓冲量",
     ja: "出荷済みバッファー",
+    fr: "Stock tampon expédié",
+    sw: "Akiba ya tahadhari iliyotumwa",
+    es: "Reserva enviada",
     hi: "भेजा गया बफ़र",
   },
   allocation_sent: {
@@ -76,6 +94,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Распределение отправлено",
     zh: "已发送分配量",
     ja: "出荷済み配分",
+    fr: "Allocation expédiée",
+    sw: "Mgao uliotumwa",
+    es: "Asignación enviada",
     hi: "भेजा गया आवंटन",
   },
   allocation_not_sent: {
@@ -85,6 +106,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Распределение не отправлено",
     zh: "未发送分配量",
     ja: "未出荷配分",
+    fr: "Allocation non expédiée",
+    sw: "Mgao usiotumwa",
+    es: "Asignación no enviada",
     hi: "न भेजा गया आवंटन",
   },
   consumption: {
@@ -94,6 +118,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Расход",
     zh: "消耗",
     ja: "消費",
+    fr: "Consommation",
+    sw: "Matumizi",
+    es: "Consumo",
     hi: "खपत",
   },
   stocks: {
@@ -103,6 +130,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Запас",
     zh: "库存",
     ja: "在庫",
+    fr: "Stock",
+    sw: "Akiba",
+    es: "Existencias",
     hi: "स्टॉक",
   },
   remaining_annual_needs: {
@@ -112,6 +142,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Оставшаяся годовая потребность",
     zh: "剩余年度需求",
     ja: "残りの年間必要量",
+    fr: "Besoins annuels restants",
+    sw: "Mahitaji ya mwaka yaliyobaki",
+    es: "Necesidades anuales restantes",
     hi: "शेष वार्षिक आवश्यकता",
   },
   commitment_sent: {
@@ -121,6 +154,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Обязательство отправлено",
     zh: "已发送承诺量",
     ja: "出荷済みコミットメント",
+    fr: "Engagement expédié",
+    sw: "Ahadi iliyotumwa",
+    es: "Compromiso enviado",
     hi: "भेजी गई प्रतिबद्धता",
   },
   commitment_not_sent: {
@@ -130,6 +166,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Обязательство не отправлено",
     zh: "未发送承诺量",
     ja: "未出荷コミットメント",
+    fr: "Engagement non expédié",
+    sw: "Ahadi isiyotumwa",
+    es: "Compromiso no enviado",
     hi: "न भेजी गई प्रतिबद्धता",
   },
   "sheet.commitment_monitoring": {
@@ -139,6 +178,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Мониторинг обязательств",
     zh: "承诺监测",
     ja: "コミットメント監視",
+    fr: "Suivi des engagements",
+    sw: "Ufuatiliaji wa ahadi",
+    es: "Seguimiento de compromisos",
     hi: "प्रतिबद्धता निगरानी",
   },
   "sheet.province_data": {
@@ -148,6 +190,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Данные по провинциям",
     zh: "省级数据",
     ja: "州データ",
+    fr: "Données provinciales",
+    sw: "Data ya mkoa",
+    es: "Datos de la provincia",
     hi: "प्रांत डेटा",
   },
   "excel.material_name": {
@@ -157,6 +202,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Название материала",
     zh: "物资名称",
     ja: "品目名",
+    fr: "Nom de l’article",
+    sw: "Jina la bidhaa",
+    es: "Nombre del insumo",
     hi: "सामग्री का नाम",
   },
   "excel.contract_number": {
@@ -166,6 +214,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Номер контракта",
     zh: "合同编号",
     ja: "契約番号",
+    fr: "Numéro de contrat",
+    sw: "Namba ya mkataba",
+    es: "Número de contrato",
     hi: "अनुबंध नंबर",
   },
   "excel.contract_year": {
@@ -175,6 +226,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Год контракта",
     zh: "合同年份",
     ja: "契約年",
+    fr: "Année du contrat",
+    sw: "Mwaka wa mkataba",
+    es: "Año del contrato",
     hi: "अनुबंध वर्ष",
   },
   "excel.realization_year": {
@@ -184,6 +238,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Год исполнения",
     zh: "执行年份",
     ja: "実績年",
+    fr: "Année de réalisation",
+    sw: "Mwaka wa utekelezaji",
+    es: "Año de ejecución",
     hi: "उपलब्धि वर्ष",
   },
   "excel.stock_on_contract": {
@@ -193,6 +250,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Запас по контракту",
     zh: "合同约定库存",
     ja: "契約在庫",
+    fr: "Stock sous contrat",
+    sw: "Akiba kwenye mkataba",
+    es: "Existencias en contrato",
     hi: "अनुबंध स्टॉक",
   },
   "excel.allocation_sent_dose": {
@@ -202,6 +262,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Распределение отправлено (дозы)",
     zh: "已发送分配量（剂）",
     ja: "出荷済み配分（回分）",
+    fr: "Allocation expédiée (doses)",
+    sw: "Mgao uliotumwa (dozi)",
+    es: "Asignación enviada (dosis)",
     hi: "भेजा गया आवंटन (खुराक)",
   },
   "excel.allocation_sent_vial": {
@@ -211,6 +274,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Распределение отправлено (флаконы)",
     zh: "已发送分配量（瓶）",
     ja: "出荷済み配分（バイアル）",
+    fr: "Allocation expédiée (flacons)",
+    sw: "Mgao uliotumwa (kichupa)",
+    es: "Asignación enviada (vial)",
     hi: "भेजा गया आवंटन (वायल)",
   },
   "excel.buffer_sent_dose": {
@@ -220,6 +286,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Резерв отправлен (дозы)",
     zh: "已发送缓冲量（剂）",
     ja: "出荷済みバッファー（回分）",
+    fr: "Stock tampon expédié (doses)",
+    sw: "Akiba ya tahadhari iliyotumwa (dozi)",
+    es: "Reserva enviada (dosis)",
     hi: "भेजा गया बफ़र (खुराक)",
   },
   "excel.buffer_sent_vial": {
@@ -229,6 +298,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Резерв отправлен (флаконы)",
     zh: "已发送缓冲量（瓶）",
     ja: "出荷済みバッファー（バイアル）",
+    fr: "Stock tampon expédié (flacons)",
+    sw: "Akiba ya tahadhari iliyotumwa (kichupa)",
+    es: "Reserva enviada (vial)",
     hi: "भेजा गया बफ़र (वायल)",
   },
   "excel.allocation_not_sent_dose": {
@@ -238,6 +310,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Распределение не отправлено (дозы)",
     zh: "未发送分配量（剂）",
     ja: "未出荷配分（回分）",
+    fr: "Allocation non expédiée (doses)",
+    sw: "Mgao usiotumwa (dozi)",
+    es: "Asignación no enviada (dosis)",
     hi: "न भेजा गया आवंटन (खुराक)",
   },
   "excel.allocation_not_sent_vial": {
@@ -247,6 +322,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Распределение не отправлено (флаконы)",
     zh: "未发送分配量（瓶）",
     ja: "未出荷配分（バイアル）",
+    fr: "Allocation non expédiée (flacons)",
+    sw: "Mgao usiotumwa (kichupa)",
+    es: "Asignación no enviada (vial)",
     hi: "न भेजा गया आवंटन (वायल)",
   },
   "excel.buffer_not_sent_dose": {
@@ -256,6 +334,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Резерв не отправлен (дозы)",
     zh: "未发送缓冲量（剂）",
     ja: "未出荷バッファー（回分）",
+    fr: "Stock tampon non expédié (doses)",
+    sw: "Akiba ya tahadhari isiyotumwa (dozi)",
+    es: "Reserva no enviada (dosis)",
     hi: "न भेजा गया बफ़र (खुराक)",
   },
   "excel.buffer_not_sent_vial": {
@@ -265,6 +346,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Резерв не отправлен (флаконы)",
     zh: "未发送缓冲量（瓶）",
     ja: "未出荷バッファー（バイアル）",
+    fr: "Stock tampon non expédié (flacons)",
+    sw: "Akiba ya tahadhari isiyotumwa (kichupa)",
+    es: "Reserva no enviada (vial)",
     hi: "न भेजा गया बफ़र (वायल)",
   },
   "excel.province": {
@@ -274,6 +358,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Провинция",
     zh: "省",
     ja: "州",
+    fr: "Province",
+    sw: "Mkoa",
+    es: "Provincia",
     hi: "प्रांत",
   },
   "excel.material": {
@@ -283,6 +370,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Материал",
     zh: "物资",
     ja: "品目",
+    fr: "Article",
+    sw: "Bidhaa",
+    es: "Insumo",
     hi: "सामग्री",
   },
   "excel.total_annual_need": {
@@ -292,6 +382,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Общая годовая потребность",
     zh: "年度需求总量",
     ja: "年間必要量合計",
+    fr: "Total des besoins annuels",
+    sw: "Jumla ya mahitaji ya mwaka",
+    es: "Total de necesidades anuales",
     hi: "कुल वार्षिक आवश्यकता",
   },
   "excel.total_commitment": {
@@ -301,6 +394,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Общее обязательство",
     zh: "承诺总量",
     ja: "コミットメント合計",
+    fr: "Total de l’engagement",
+    sw: "Jumla ya ahadi",
+    es: "Compromiso total",
     hi: "कुल प्रतिबद्धता",
   },
   "excel.buffer_receipt": {
@@ -310,6 +406,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Получение центрального резерва",
     zh: "中央缓冲库存接收",
     ja: "中央バッファー受領",
+    fr: "Réception du stock tampon",
+    sw: "Upokeaji wa akiba ya tahadhari ya kitaifa",
+    es: "Recepción de reserva central",
     hi: "केंद्रीय बफ़र प्राप्ति",
   },
   "excel.allocation_sent": {
@@ -319,6 +418,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Распределение отправлено",
     zh: "已发送分配量",
     ja: "出荷済み配分",
+    fr: "Allocation expédiée",
+    sw: "Mgao uliotumwa",
+    es: "Asignación enviada",
     hi: "भेजा गया आवंटन",
   },
   "excel.allocation_not_sent": {
@@ -328,6 +430,9 @@ export const COMMITMENT_MONITORING_TEXTS: Record<string, LocalizedText> = {
     ru: "Распределение не отправлено",
     zh: "未发送分配量",
     ja: "未出荷配分",
+    fr: "Allocation non expédiée",
+    sw: "Mgao usiotumwa",
+    es: "Asignación no enviada",
     hi: "न भेजा गया आवंटन",
   },
 }
