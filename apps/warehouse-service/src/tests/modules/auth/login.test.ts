@@ -3,7 +3,12 @@ import { describe, it } from "vitest"
 import axios, { AxiosError } from "axios"
 import { StatusCodes } from "http-status-codes"
 
-import { BASE_HEADER_AUTH, BASE_URL_AUTH } from "../../utils/global-setup.js"
+import {
+  BASE_HEADER_AUTH,
+  BASE_URL_AUTH,
+  HAS_TEST_API,
+  TEST_CREDS,
+} from "../../utils/global-setup.js"
 
 interface ErrorResponse {
   error?: string
@@ -12,11 +17,10 @@ interface ErrorResponse {
   }
 }
 
-describe("Auth API Tests", () => {
+describe.skipIf(!HAS_TEST_API)("Auth API Tests", () => {
   const LOGIN_URL = `${BASE_URL_AUTH}/auth/login`
   const DEFAULT_CREDS = new URLSearchParams({
-    username: "arya12",
-    password: "Smile12*",
+    ...TEST_CREDS,
     fcm_token: "",
   }).toString()
 

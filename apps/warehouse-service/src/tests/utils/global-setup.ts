@@ -1,7 +1,15 @@
 import axios from "axios"
 
-export const BASE_URL_AUTH = "https://staging-api.smile-indonesia.id"
-export const BASE_URL = "https://staging-api.smile-indonesia.id"
+// Tes API butuh server dan akun uji dari env. Tanpa itu, tes API dilewati dan tidak ada login.
+export const BASE_URL = process.env.TEST_API_BASE_URL ?? ""
+export const BASE_URL_AUTH = process.env.TEST_API_AUTH_URL ?? BASE_URL
+export const TEST_CREDS = {
+  username: process.env.TEST_API_USERNAME ?? "",
+  password: process.env.TEST_API_PASSWORD ?? "",
+}
+export const HAS_TEST_API = Boolean(
+  BASE_URL && TEST_CREDS.username && TEST_CREDS.password
+)
 export const BASE_HEADER_AUTH = {
   Authorization: "",
   "Content-Type": "application/x-www-form-urlencoded",
@@ -15,12 +23,7 @@ export const BASE_HEADERS = {
 
 export async function login() {
   const LOGIN_URL = `${BASE_URL_AUTH}/auth/login`
-  const DEFAULT_CREDS = {
-    username: "arya",
-    password: "Smile12*",
-  }
-
-  const response = await axios.post(LOGIN_URL, DEFAULT_CREDS, {
+  const response = await axios.post(LOGIN_URL, TEST_CREDS, {
     headers: BASE_HEADER_AUTH,
   })
 
@@ -28,6 +31,11 @@ export async function login() {
 }
 
 export async function setup() {
+  if (!HAS_TEST_API) {
+    console.info("TEST_API_* belum diisi, tes API dilewati.")
+    return
+  }
+
   const startTime = performance.now()
 
   BASE_HEADERS.Authorization = await login()
