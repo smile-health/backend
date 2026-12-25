@@ -21,6 +21,7 @@ describe("resolveLanguage", () => {
     ["ru-RU", "ru"],
     ["zh-CN,zh;q=0.9", "zh"],
     ["ja-JP,ja;q=0.9", "ja"],
+    ["es-ES,es;q=0.9", "es"],
     ["fr", "en"],
     ["*", "en"],
   ])("%p -> %p", (header, language) => {
@@ -64,7 +65,7 @@ describe("attachment headers", () => {
     );
   });
 
-  test.each(["Запас 1_ru.xlsx", "库存 1_zh.xlsx", "在庫 1_ja.xlsx", "المخزون 1_ar.xlsx"])("encodes %s", (name) => {
+  test.each(["Запас 1_ru.xlsx", "库存 1_zh.xlsx", "在庫 1_ja.xlsx", "Inventario físico 1_es.xlsx", "المخزون 1_ar.xlsx"])("encodes %s", (name) => {
     const headers = new Headers();
     setAttachmentHeaders(headers, name);
     expect(decodeURIComponent(headers.get("Filename")!)).toBe(name);
@@ -74,7 +75,7 @@ describe("attachment headers", () => {
 });
 
 test("formatPeriodName keeps Latin digits", () => {
-  for (const language of ["en", "id", "ar", "ru", "zh", "ja"])
+  for (const language of ["en", "id", "ar", "ru", "zh", "ja", "es"])
     expect(formatPeriodName(5, 2026, language)).toContain("2026");
 });
 
