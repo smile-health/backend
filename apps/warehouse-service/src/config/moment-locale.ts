@@ -4,6 +4,7 @@ import "moment/locale/ar.js"
 import "moment/locale/id.js"
 import "moment/locale/ru.js"
 import "moment/locale/zh-cn.js"
+import "moment/locale/ja.js"
 
 // Locale "ar" bawaan moment mengubah digit hasil format() menjadi angka Arab-India (٢٠٢٦-٠١-٠١).
 // Angka di laporan dan label selalu Latin; hanya nama bulan/hari yang mengikuti bahasa.
@@ -27,8 +28,8 @@ const displayLocale = new AsyncLocalStorage<string>()
 export const runWithDisplayLocale = <T>(language: string, fn: () => T): T =>
   displayLocale.run(language, fn)
 
-// Pola tanggal di kode berurutan hari-bulan-tahun; bahasa Cina menulis tahun dulu.
-const YEAR_FIRST_LANGUAGES = ["zh"]
+// Pola tanggal di kode berurutan hari-bulan-tahun; bahasa Cina dan Jepang menulis tahun dulu.
+const YEAR_FIRST_LANGUAGES = ["zh", "ja"]
 
 const toYearFirstFormat = (format: string) =>
   format
